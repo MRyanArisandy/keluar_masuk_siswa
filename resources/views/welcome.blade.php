@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Sistem Izin Keluar Masuk Siswa - SMK Negeri 1</title>
+    <title>IZINKU - Platform Perizinan Keluar Masuk Siswa</title>
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -287,10 +287,11 @@
                         <i data-lucide="graduation-cap" class="w-5 h-5 md:w-8 md:h-8"></i>
                     </div>
                     <div class="text-left md:text-center">
-                        <h1 class="text-sm sm:text-base md:text-xl font-extrabold text-slate-800 tracking-tight leading-tight uppercase">
-                            SISTEM IZIN <span class="hidden md:inline"><br></span>KELUAR MASUK SISWA
+                        <h1 class="text-base sm:text-lg md:text-2xl font-extrabold text-slate-800 tracking-tight leading-tight uppercase">
+                            IZINKU
                         </h1>
-                        <p class="text-[10px] md:text-xs font-semibold text-slate-400 mt-0.5 uppercase tracking-wider">SMK NEGERI 1</p>
+                        <p class="text-[11px] md:text-xs font-bold text-blue-600 mt-0.5 leading-snug">Platform Perizinan Keluar Masuk Siswa</p>
+                        <p class="text-[10px] font-semibold text-slate-400 mt-0.5 uppercase tracking-wider">SMK NEGERI 1</p>
                     </div>
                 </div>
 
@@ -370,8 +371,8 @@
                     <div class="w-16 h-16 rounded-full bg-slate-800 border-2 border-slate-700/80 flex items-center justify-center text-white mb-3 shadow-inner">
                         <i data-lucide="graduation-cap" class="w-8 h-8 text-blue-400"></i>
                     </div>
-                    <h2 class="font-bold text-base text-white tracking-wide">SMK NEGERI 1</h2>
-                    <p class="text-xs text-slate-400 font-medium mt-0.5">Sistem Perizinan Siswa</p>
+                    <h2 class="font-extrabold text-lg text-white tracking-wider">IZINKU</h2>
+                    <p class="text-[11px] text-slate-400 font-medium mt-0.5 leading-snug">Platform Perizinan Keluar Masuk Siswa</p>
                 </div>
 
                 <!-- SIDEBAR MENU: SISWA ONLY -->
@@ -465,9 +466,9 @@
                     <button onclick="toggleSidebar()" class="md:hidden p-2 rounded-lg bg-slate-100 text-slate-600 shrink-0">
                         <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                     </button>
-                    <h1 class="text-xs sm:text-base md:text-lg font-extrabold text-blue-900 tracking-tight uppercase truncate">
-                        <span class="sm:hidden">IZIN SISWA SMKN 1</span>
-                        <span class="hidden sm:inline">SISTEM IZIN KELUAR MASUK SISWA</span>
+                    <h1 class="text-xs sm:text-sm md:text-base font-extrabold text-blue-900 tracking-tight uppercase truncate">
+                        <span class="sm:hidden">IZINKU • SMKN 1</span>
+                        <span class="hidden sm:inline">IZINKU - PLATFORM PERIZINAN KELUAR MASUK SISWA</span>
                     </h1>
                 </div>
 
