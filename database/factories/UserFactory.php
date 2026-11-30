@@ -26,6 +26,9 @@ class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
+            'nisn_nip' => fake()->unique()->numerify('##########'),
+            'role' => 'siswa',
+            'kelas' => 'XII RPL',
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
