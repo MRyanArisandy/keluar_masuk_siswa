@@ -1289,9 +1289,35 @@
                 <div id="tab-admin-kelas" class="tab-content hidden space-y-4 md:space-y-6">
                     <div>
                         <h2 class="text-lg sm:text-2xl font-bold text-slate-800">Rekap Perizinan per Kelas</h2>
-                        <p class="text-xs text-slate-500 font-medium">Ringkasan jumlah izin siswa per kelas.</p>
+                        <p class="text-xs text-slate-500 font-medium">Pilih tingkatan kelas (10, 11, atau 12) untuk melihat daftar izin siswa dari berbagai jurusan.</p>
                     </div>
-                    <div id="admin-kelas-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+                    <div id="admin-kelas-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4"></div>
+
+                    <div id="admin-kelas-detail-panel" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+                        <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <div>
+                                <h3 id="admin-kelas-detail-title" class="text-sm sm:text-base font-extrabold text-slate-800">Daftar Izin Siswa - Kelas 10</h3>
+                                <p id="admin-kelas-detail-subtitle" class="text-xs text-slate-500 font-medium">Menampilkan seluruh izin siswa kelas 10 dari berbagai jurusan.</p>
+                            </div>
+                            <span id="admin-kelas-detail-count" class="self-start sm:self-auto px-3 py-1 rounded-xl bg-blue-100 text-blue-700 font-extrabold text-xs">0 Izin</span>
+                        </div>
+                        <div id="admin-kelas-mobile-list" class="md:hidden divide-y divide-slate-100"></div>
+                        <div class="hidden md:block overflow-x-auto">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 text-slate-400 font-bold border-b border-slate-200">
+                                        <th class="py-3.5 px-5">Tanggal</th>
+                                        <th class="py-3.5 px-5">Nama Siswa</th>
+                                        <th class="py-3.5 px-5">Kelas / Jurusan</th>
+                                        <th class="py-3.5 px-5">Alasan &amp; Jam Izin</th>
+                                        <th class="py-3.5 px-5 text-center">Status</th>
+                                        <th class="py-3.5 px-5 text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-kelas-table-body" class="divide-y divide-slate-100 font-medium"></tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
 
                 <div id="tab-admin-laporan" class="tab-content hidden space-y-4 md:space-y-6">
@@ -1660,6 +1686,30 @@
         let guruRiwayatFilter = 'ALL';
         let satpamRiwayatFilter = 'ALL';
         let adminLaporanFilter = 'ALL';
+        let selectedAdminKelasTingkat = '10';
+
+        function getTingkatKelas(kelas) {
+            const normalized = String(kelas || '').trim().toUpperCase().replace(/^KELAS\s+/i, '');
+            if (/^(XII|12)(?=$|[\s\-_/]|[A-Z0-9])/.test(normalized)) return '12';
+            if (/^(XI|11)(?=$|[\s\-_/]|[A-Z0-9])/.test(normalized)) return '11';
+            if (/^(X|10)(?=$|[\s\-_/]|[A-Z0-9])/.test(normalized)) return '10';
+            return null;
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function selectAdminKelasTingkat(tingkat) {
+            selectedAdminKelasTingkat = tingkat;
+            renderAdminKelasSection();
+            lucide.createIcons();
+        }
 
         function updateChipGroupStyle(selector, activeId) {
             document.querySelectorAll(selector).forEach(btn => {
@@ -3462,6 +3512,140 @@
             lucide.createIcons();
         }
 
+        function getAdminPermitBadge(item, compact = false) {
+            const isLate = isPermitTerlambat(item);
+            const padCls = compact ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-[11px]';
+            if (isLate) {
+                return `<span class="${padCls} font-extrabold rounded-md bg-rose-600 text-white">TERLAMBAT</span>`;
+            }
+            const statusClasses = {
+                DISETUJUI: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+                DITOLAK: 'bg-rose-100 text-rose-700 border-rose-200',
+                PENDING: 'bg-amber-100 text-amber-700 border-amber-200',
+                DIBATALKAN: 'bg-slate-100 text-slate-500 border-slate-300',
+            };
+            const statusClass = statusClasses[item.status] || 'bg-slate-100 text-slate-700 border-slate-200';
+            return `<span class="${padCls} font-bold rounded-md border ${statusClass}">${escapeHtml(item.status)}</span>`;
+        }
+
+        function renderAdminKelasSection() {
+            const kelasGrid = document.getElementById('admin-kelas-grid');
+            const detailTitle = document.getElementById('admin-kelas-detail-title');
+            const detailSubtitle = document.getElementById('admin-kelas-detail-subtitle');
+            const detailCount = document.getElementById('admin-kelas-detail-count');
+            const mobileList = document.getElementById('admin-kelas-mobile-list');
+            const tableBody = document.getElementById('admin-kelas-table-body');
+            if (!kelasGrid) return;
+
+            const menus = [
+                { tingkat: '10', label: 'Kelas 10', romawi: 'X' },
+                { tingkat: '11', label: 'Kelas 11', romawi: 'XI' },
+                { tingkat: '12', label: 'Kelas 12', romawi: 'XII' },
+            ];
+
+            const grouped = { '10': [], '11': [], '12': [] };
+            getSortedMasterDatabase().forEach(item => {
+                const tingkat = getTingkatKelas(item.kelas);
+                if (tingkat && grouped[tingkat]) {
+                    grouped[tingkat].push(item);
+                }
+            });
+
+            kelasGrid.innerHTML = menus.map(menu => {
+                const items = grouped[menu.tingkat];
+                const isActive = selectedAdminKelasTingkat === menu.tingkat;
+                const jurusanCount = new Set(items.map(i => String(i.kelas || '').trim()).filter(Boolean)).size;
+                const cardClass = isActive
+                    ? 'bg-white rounded-2xl p-4 sm:p-5 border-2 border-blue-600 ring-2 ring-blue-500/20 shadow-md flex items-center justify-between text-left transition-all cursor-pointer w-full'
+                    : 'bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 hover:border-blue-300 hover:shadow-md shadow-sm flex items-center justify-between text-left transition-all cursor-pointer w-full';
+                const badgeClass = isActive
+                    ? 'px-3 py-1 rounded-xl bg-blue-600 text-white font-extrabold text-xs shrink-0'
+                    : 'px-3 py-1 rounded-xl bg-blue-100 text-blue-700 font-extrabold text-xs shrink-0';
+
+                return `
+                    <button type="button" onclick="selectAdminKelasTingkat('${menu.tingkat}')" class="${cardClass}" aria-pressed="${isActive}">
+                        <div class="min-w-0 pr-3">
+                            <div class="text-[11px] font-bold uppercase tracking-wider ${isActive ? 'text-blue-600' : 'text-slate-400'}">Tingkat ${menu.romawi}</div>
+                            <div class="text-base sm:text-lg font-extrabold text-slate-800">${menu.label}</div>
+                            <div class="text-[11px] text-slate-500 font-medium mt-0.5">${jurusanCount > 0 ? `${jurusanCount} jurusan tercatat` : 'Semua jurusan'}</div>
+                        </div>
+                        <span class="${badgeClass}">${items.length} Izin</span>
+                    </button>
+                `;
+            }).join('');
+
+            const activeItems = grouped[selectedAdminKelasTingkat] || [];
+            if (detailTitle) {
+                detailTitle.textContent = `Daftar Izin Siswa - Kelas ${selectedAdminKelasTingkat}`;
+            }
+            if (detailSubtitle) {
+                const jurusanList = [...new Set(activeItems.map(i => String(i.kelas || '').trim()).filter(Boolean))];
+                detailSubtitle.textContent = jurusanList.length > 0
+                    ? `Menampilkan seluruh izin siswa kelas ${selectedAdminKelasTingkat} (${jurusanList.join(', ')}).`
+                    : `Menampilkan seluruh izin siswa kelas ${selectedAdminKelasTingkat} dari berbagai jurusan.`;
+            }
+            if (detailCount) {
+                detailCount.textContent = `${activeItems.length} Izin`;
+            }
+
+            if (mobileList) {
+                mobileList.innerHTML = activeItems.length === 0
+                    ? `<div class="p-6 text-center text-xs text-slate-400">Belum ada data izin siswa untuk Kelas ${selectedAdminKelasTingkat}.</div>`
+                    : activeItems.map(item => {
+                        const isLate = isPermitTerlambat(item);
+                        const cardCls = isLate ? 'p-3.5 space-y-2 text-xs bg-rose-50/90 border-l-4 border-l-rose-600 terlambat-card' : 'p-3.5 space-y-2 text-xs';
+                        const bypassTag = item.isBypass
+                            ? `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded-md bg-amber-100 text-amber-800 border border-amber-300">BYPASS</span>`
+                            : '';
+                        return `
+                            <div class="${cardCls}">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <div class="font-bold ${isLate ? 'text-rose-900' : 'text-slate-800'} truncate">${escapeHtml(item.nama)}</div>
+                                        <div class="text-[11px] text-slate-500 font-semibold">${escapeHtml(item.kelas)} • ${escapeHtml(item.tanggal)}</div>
+                                    </div>
+                                    <div class="flex flex-col items-end gap-1 shrink-0">${getAdminPermitBadge(item, true)}${bypassTag}</div>
+                                </div>
+                                <div class="text-[11px] text-slate-600">${escapeHtml(item.alasan)} • <b>${escapeHtml(item.jamKeluar)} - ${escapeHtml(item.jamKembali)} WIB</b></div>
+                                <div class="flex justify-end">
+                                    <button type="button" onclick="showDetailModalById(${item.id})" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-bold">Detail</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+            }
+
+            if (tableBody) {
+                tableBody.innerHTML = activeItems.length === 0
+                    ? `<tr><td colspan="6" class="py-8 text-center text-slate-400">Belum ada data izin siswa untuk Kelas ${selectedAdminKelasTingkat}.</td></tr>`
+                    : activeItems.map(item => {
+                        const isLate = isPermitTerlambat(item);
+                        const rowCls = isLate ? 'bg-rose-50/90 border-l-4 border-l-rose-600 terlambat-row' : 'hover:bg-slate-50/70';
+                        const bypassTag = item.isBypass
+                            ? `<span class="ml-1 px-2 py-0.5 text-[10px] font-extrabold rounded-md bg-amber-100 text-amber-800 border border-amber-300">BYPASS</span>`
+                            : '';
+                        return `
+                            <tr class="${rowCls}">
+                                <td class="py-3.5 px-5 font-semibold">${escapeHtml(item.tanggal)}</td>
+                                <td class="py-3.5 px-5">
+                                    <div class="font-bold ${isLate ? 'text-rose-900' : 'text-slate-800'}">${escapeHtml(item.nama)}</div>
+                                    ${item.nisn ? `<div class="text-[11px] text-slate-400">NISN: ${escapeHtml(item.nisn)}</div>` : ''}
+                                </td>
+                                <td class="py-3.5 px-5"><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold text-[11px]">${escapeHtml(item.kelas)}</span></td>
+                                <td class="py-3.5 px-5">
+                                    <div class="font-semibold text-slate-700">${escapeHtml(item.alasan)}</div>
+                                    <div class="text-[11px] text-slate-500">${escapeHtml(item.jamKeluar)} - ${escapeHtml(item.jamKembali)} WIB</div>
+                                </td>
+                                <td class="py-3.5 px-5 text-center">${getAdminPermitBadge(item)}${bypassTag}</td>
+                                <td class="py-3.5 px-5 text-center">
+                                    <button type="button" onclick="showDetailModalById(${item.id})" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-bold">Detail</button>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+            }
+        }
+
         function renderAdminManagementTables() {
             const siswaBody = document.getElementById('admin-users-siswa-body');
             const siswaMobile = document.getElementById('admin-users-siswa-mobile');
@@ -3525,26 +3709,7 @@
                     `).join('');
             }
 
-            const kelasGrid = document.getElementById('admin-kelas-grid');
-            if (kelasGrid) {
-                const counts = {};
-                masterArchiveDatabase.forEach(item => {
-                    const k = item.kelas || 'Lainnya';
-                    counts[k] = (counts[k] || 0) + 1;
-                });
-                const entries = Object.entries(counts);
-                kelasGrid.innerHTML = entries.length === 0
-                    ? `<div class="col-span-full p-6 bg-white rounded-2xl border border-slate-200 text-center text-slate-400 text-xs">Belum ada data perizinan per kelas.</div>`
-                    : entries.map(([kelas, total]) => `
-                        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-center justify-between">
-                            <div>
-                                <div class="text-xs text-slate-400 font-bold uppercase">Kelas</div>
-                                <div class="text-base sm:text-lg font-extrabold text-slate-800">${kelas}</div>
-                            </div>
-                            <span class="px-3 py-1 rounded-xl bg-blue-100 text-blue-700 font-extrabold text-xs">${total} Izin</span>
-                        </div>
-                    `).join('');
-            }
+            renderAdminKelasSection();
 
             const adminLaporanBody = document.getElementById('admin-laporan-table-body');
             const adminLaporanMobile = document.getElementById('admin-laporan-mobile-list');
