@@ -34,11 +34,16 @@ class PerizinanSiswa extends Model
         'is_bypass',
         'dikonfirmasi_oleh',
         'catatan_bypass',
+        'sudah_di_gerbang',
+        'tujuan_lapor_gerbang',
+        'waktu_lapor_gerbang',
+        'pesan_gerbang',
     ];
 
     protected $casts = [
         'tanggal' => 'date:Y-m-d',
         'is_bypass' => 'boolean',
+        'sudah_di_gerbang' => 'boolean',
     ];
 
     protected $appends = [

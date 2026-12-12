@@ -320,4 +320,131 @@ class PerizinanSecurityFlowTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.terlambat', 1);
     }
+
+    public function test_invalid_url_returns_404_and_dedicated_page_routes_work(): void
+    {
+        $this->get('/')->assertOk()->assertSee('view-landing');
+        $this->get('/login')->assertOk()->assertSee('view-login');
+        $this->get('/siswa/dashboard')->assertOk();
+        $this->get('/admin/kelas')->assertOk();
+        $this->get('/login/wkwkwk')->assertNotFound()->assertSee('404');
+        $this->get('/admin/tidak-ada')->assertNotFound();
+    }
+
+    public function test_admin_restricted_from_permit_mutations_and_can_create_users_and_kelas(): void
+    {
+        $permit = PerizinanSiswa::create([
+            'nama' => $this->siswa->name,
+            'nisn' => $this->siswa->nisn_nip,
+            'kelas' => $this->siswa->kelas,
+            'tanggal' => '2026-11-30',
+            'jam_keluar' => '09:00',
+            'jam_kembali' => '11:00',
+            'alasan' => 'Keperluan Keluarga',
+            'status' => 'PENDING',
+        ]);
+
+        // Admin dilarang menyetujui, mengonfirmasi, atau mengajukan izin siswa
+        $this->actingAs($this->admin)
+            ->patchJson("/api/perizinan/{$permit->id}/status", ['status' => 'DISETUJUI'])
+            ->assertStatus(403);
+
+        $this->actingAs($this->admin)
+            ->patchJson("/api/perizinan/{$permit->id}/konfirmasi")
+            ->assertStatus(403);
+
+        Carbon::setTestNow(Carbon::create(2026, 11, 30, 9, 0, 0, 'Asia/Jakarta'));
+        $this->actingAs($this->admin)
+            ->postJson('/api/perizinan', [
+                'tanggal' => '2026-11-30',
+                'jam_keluar' => '09:30',
+                'jam_kembali' => '11:00',
+                'alasan' => 'Keperluan Keluarga',
+            ])
+            ->assertStatus(403);
+
+        // Admin dapat menambah kelas dan murid baru
+        $this->actingAs($this->admin)
+            ->postJson('/api/kelas', ['tingkat' => '10', 'jurusan' => 'DKV 1'])
+            ->assertStatus(201)
+            ->assertJsonPath('data.nama', 'X DKV 1');
+
+        $this->actingAs($this->admin)
+            ->postJson('/api/users', [
+                'name' => 'Rina Kurniawati',
+                'nisn_nip' => '0076543299',
+                'role' => 'siswa',
+                'kelas' => 'X DKV 1',
+                'email' => 'rina@smkn1.sch.id',
+                'password' => '123456',
+            ])
+            ->assertStatus(201)
+            ->assertJsonPath('data.kelas', 'X DKV 1');
+    }
+
+    public function test_newest_permit_appears_first(): void
+    {
+        $older = PerizinanSiswa::create([
+            'nama' => $this->siswa->name,
+            'nisn' => $this->siswa->nisn_nip,
+            'kelas' => $this->siswa->kelas,
+            'tanggal' => '2026-11-30',
+            'jam_keluar' => '13:00',
+            'jam_kembali' => '14:00',
+            'alasan' => 'Keperluan Pribadi',
+            'status' => 'SELESAI',
+        ]);
+
+        $newer = PerizinanSiswa::create([
+            'nama' => $this->siswa->name,
+            'nisn' => $this->siswa->nisn_nip,
+            'kelas' => $this->siswa->kelas,
+            'tanggal' => '2026-11-30',
+            'jam_keluar' => '09:00',
+            'jam_kembali' => '10:00',
+            'alasan' => 'Keperluan Keluarga',
+            'status' => 'PENDING',
+        ]);
+
+        $this->actingAs($this->siswa)
+            ->getJson('/api/perizinan')
+            ->assertOk()
+            ->assertJsonPath('data.0.id', $newer->id)
+            ->assertJsonPath('data.1.id', $older->id);
+    }
+
+    public function test_student_can_notify_guru_or_satpam_when_waiting_at_gate(): void
+    {
+        Carbon::setTestNow(Carbon::create(2026, 12, 1, 11, 35, 0, 'Asia/Jakarta'));
+
+        $permit = PerizinanSiswa::create([
+            'nama' => $this->siswa->name,
+            'nisn' => $this->siswa->nisn_nip,
+            'kelas' => $this->siswa->kelas,
+            'tanggal' => '2026-12-01',
+            'jam_keluar' => '09:00',
+            'jam_kembali' => '11:30',
+            'alasan' => 'Keperluan Keluarga',
+            'status' => 'DISETUJUI',
+        ]);
+
+        // Siswa mengirim pemberitahuan ke guru piket bahwa sudah di depan gerbang
+        $this->actingAs($this->siswa)
+            ->patchJson("/api/perizinan/{$permit->id}/lapor-gerbang", [
+                'tujuan' => 'guru',
+                'pesan' => 'Sudah di depan gerbang, satpam sedang ke kamar mandi.',
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.status', 'DISETUJUI')
+            ->assertJsonPath('data.sudah_di_gerbang', true)
+            ->assertJsonPath('data.tujuan_lapor_gerbang', 'guru')
+            ->assertJsonPath('data.waktu_lapor_gerbang', '11:35');
+
+        // Guru atau satpam tetap tidak bisa dipalsukan oleh role non-siswa
+        $this->actingAs($this->guru)
+            ->patchJson("/api/perizinan/{$permit->id}/lapor-gerbang", [
+                'tujuan' => 'guru',
+            ])
+            ->assertStatus(403);
+    }
 }

@@ -118,4 +118,62 @@ class AuthController extends Controller
             'data' => $query->orderBy('role')->orderBy('name')->get(),
         ]);
     }
+
+    /**
+     * Tambah akun pengguna baru (siswa, guru, satpam, atau admin) oleh Administrator.
+     */
+    public function storeUser(Request $request)
+    {
+        $actor = $request->user();
+
+        if (!$actor || $actor->role !== 'admin') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Hanya Administrator yang dapat menambahkan pengguna baru.',
+            ], 403);
+        }
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:150',
+            'nisn_nip' => 'required|string|max:30|unique:users,nisn_nip',
+            'role' => 'required|in:siswa,guru,satpam,admin',
+            'kelas' => 'required_if:role,siswa|nullable|string|max:50',
+            'email' => 'required|email|max:150|unique:users,email',
+            'password' => 'required|string|min:6|max:100',
+        ], [
+            'name.required' => 'Nama lengkap wajib diisi.',
+            'nisn_nip.required' => 'NISN / NIP wajib diisi.',
+            'nisn_nip.unique' => 'NISN / NIP sudah terdaftar.',
+            'role.required' => 'Peran pengguna wajib dipilih.',
+            'role.in' => 'Peran pengguna tidak valid.',
+            'kelas.required_if' => 'Kelas wajib dipilih untuk akun siswa.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email sudah digunakan oleh akun lain.',
+            'password.required' => 'Password wajib diisi.',
+            'password.min' => 'Password minimal 6 karakter.',
+        ]);
+
+        $newUser = User::create([
+            'name' => trim($validated['name']),
+            'nisn_nip' => trim($validated['nisn_nip']),
+            'role' => $validated['role'],
+            'kelas' => $validated['role'] === 'siswa' ? trim((string) $validated['kelas']) : null,
+            'email' => trim($validated['email']),
+            'password' => Hash::make($validated['password']),
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => "Akun {$newUser->name} ({$newUser->role}) berhasil ditambahkan.",
+            'data' => [
+                'id' => $newUser->id,
+                'name' => $newUser->name,
+                'nisn_nip' => $newUser->nisn_nip,
+                'role' => $newUser->role,
+                'kelas' => $newUser->kelas,
+                'email' => $newUser->email,
+            ],
+        ], 201);
+    }
 }

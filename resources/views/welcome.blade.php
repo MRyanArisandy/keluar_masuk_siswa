@@ -103,6 +103,7 @@
         html.dark ::-webkit-scrollbar-thumb:hover {
             background: #475569;
         }
+        html.dark #view-landing,
         html.dark #view-login {
             background-color: #0b0f19 !important;
         }
@@ -110,7 +111,20 @@
             background-color: #151d2e !important;
             color: #f8fafc !important;
         }
-        html.dark .bg-slate-100 {
+        html.dark .bg-white\/90 {
+            background-color: rgba(21, 29, 46, 0.94) !important;
+            color: #f8fafc !important;
+        }
+        html.dark .bg-white\/80 {
+            background-color: rgba(21, 29, 46, 0.88) !important;
+            color: #f8fafc !important;
+        }
+        html.dark .bg-white\/70 {
+            background-color: rgba(15, 23, 42, 0.82) !important;
+            color: #f8fafc !important;
+        }
+        html.dark .bg-slate-100,
+        html.dark .bg-slate-100\/80 {
             background-color: #0b0f19 !important;
             color: #cbd5e1 !important;
         }
@@ -124,16 +138,18 @@
             color: #cbd5e1 !important;
         }
         html.dark .bg-slate-200,
-        html.dark .bg-slate-200\/80 {
+        html.dark .bg-slate-200\/80,
+        html.dark .bg-slate-200\/70 {
             background-color: #1e293b !important;
-            color: #94a3b8 !important;
+            color: #e2e8f0 !important;
         }
         html.dark .border-slate-100,
         html.dark .border-slate-200,
         html.dark .border-slate-200\/60,
         html.dark .border-slate-200\/70,
         html.dark .border-slate-200\/80,
-        html.dark .border-slate-200\/90 {
+        html.dark .border-slate-200\/90,
+        html.dark .border-slate-300 {
             border-color: #1e293b !important;
         }
         html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
@@ -154,7 +170,42 @@
             color: #94a3b8 !important;
         }
         html.dark .text-slate-400 {
-            color: #64748b !important;
+            color: #94a3b8 !important;
+        }
+        html.dark .text-blue-800 {
+            color: #bfdbfe !important;
+        }
+        html.dark .text-blue-700 {
+            color: #93c5fd !important;
+        }
+        html.dark .text-blue-600 {
+            color: #60a5fa !important;
+        }
+        html.dark .text-emerald-900 {
+            color: #a7f3d0 !important;
+        }
+        html.dark .text-emerald-700,
+        html.dark .text-emerald-600 {
+            color: #6ee7b7 !important;
+        }
+        html.dark .text-amber-900,
+        html.dark .text-amber-800 {
+            color: #fde68a !important;
+        }
+        html.dark .text-amber-700,
+        html.dark .text-amber-600 {
+            color: #fcd34d !important;
+        }
+        html.dark .text-rose-900,
+        html.dark .text-rose-800 {
+            color: #fecdd3 !important;
+        }
+        html.dark .text-rose-700,
+        html.dark .text-rose-600 {
+            color: #fda4af !important;
+        }
+        html.dark .text-indigo-600 {
+            color: #a5b4fc !important;
         }
         html.dark header {
             background-color: #151d2e !important;
@@ -165,21 +216,33 @@
             border-color: #1e293b !important;
         }
         html.dark input,
-        html.dark select {
+        html.dark select,
+        html.dark textarea {
             background-color: #0f172a !important;
             border-color: #334155 !important;
             color: #f8fafc !important;
         }
         html.dark input:read-only {
             background-color: #1e293b !important;
-            color: #94a3b8 !important;
+            color: #cbd5e1 !important;
         }
+        html.dark .hover\:bg-white:hover,
         html.dark .hover\:bg-slate-50:hover,
         html.dark .hover\:bg-slate-50\/70:hover,
         html.dark .hover\:bg-slate-50\/80:hover,
         html.dark .hover\:bg-slate-100:hover,
+        html.dark .hover\:bg-slate-100\/80:hover,
         html.dark .hover\:bg-slate-200:hover {
             background-color: #1e293b !important;
+        }
+        html.dark .hover\:bg-blue-50:hover,
+        html.dark .hover\:bg-blue-50\/50:hover,
+        html.dark .hover\:bg-blue-50\/70:hover {
+            background-color: rgba(30, 58, 138, 0.35) !important;
+        }
+        html.dark .hover\:bg-rose-100:hover,
+        html.dark .hover\:bg-rose-100\/80:hover {
+            background-color: rgba(136, 19, 55, 0.45) !important;
         }
         html.dark tr.bg-slate-50 {
             background-color: #111827 !important;
@@ -194,7 +257,10 @@
         html.dark #modal-calendar-day-detail > div,
         html.dark #modal-detail > div,
         html.dark #modal-bypass-konfirmasi > div,
-        html.dark #modal-logout-confirm > div {
+        html.dark #modal-logout-confirm > div,
+        html.dark #modal-tambah-user > div,
+        html.dark #modal-tambah-kelas > div,
+        html.dark #modal-lapor-gerbang > div {
             background-color: #151d2e !important;
             border-color: #1e293b !important;
         }
@@ -229,7 +295,8 @@
             color: #fcd34d !important;
             border-color: #78350f !important;
         }
-        html.dark .bg-rose-100 {
+        html.dark .bg-rose-100,
+        html.dark .bg-rose-100\/80 {
             background-color: rgba(136, 19, 55, 0.45) !important;
             color: #fda4af !important;
             border-color: #881337 !important;
@@ -238,6 +305,11 @@
             background-color: rgba(30, 58, 138, 0.45) !important;
             color: #93c5fd !important;
             border-color: #1e3a8a !important;
+        }
+        html.dark .bg-indigo-100 {
+            background-color: rgba(49, 46, 129, 0.45) !important;
+            color: #a5b4fc !important;
+            border-color: #3730a3 !important;
         }
         html.dark .bg-emerald-50 {
             background-color: rgba(6, 78, 59, 0.25) !important;
@@ -249,15 +321,37 @@
             border-color: #78350f !important;
             color: #fde68a !important;
         }
-        html.dark .bg-blue-50 {
+        html.dark .bg-blue-50,
+        html.dark .bg-blue-50\/70,
+        html.dark .bg-blue-50\/50,
+        html.dark .bg-blue-50\/40,
+        html.dark .bg-blue-50\/20 {
             background-color: rgba(30, 58, 138, 0.25) !important;
             border-color: #1e3a8a !important;
             color: #bfdbfe !important;
         }
-        html.dark .bg-rose-50 {
+        html.dark .bg-rose-50,
+        html.dark .bg-rose-50\/70,
+        html.dark .bg-rose-50\/90 {
             background-color: rgba(136, 19, 55, 0.25) !important;
             border-color: #881337 !important;
             color: #fecdd3 !important;
+        }
+        html.dark .border-blue-200,
+        html.dark .border-blue-200\/70,
+        html.dark .border-blue-200\/80 {
+            border-color: #1e3a8a !important;
+        }
+        html.dark .border-emerald-200 {
+            border-color: #065f46 !important;
+        }
+        html.dark .border-amber-200,
+        html.dark .border-amber-300 {
+            border-color: #78350f !important;
+        }
+        html.dark .border-rose-200,
+        html.dark .border-rose-300 {
+            border-color: #881337 !important;
         }
     </style>
 </head>
@@ -267,10 +361,178 @@
     <div id="toast-container" class="fixed top-3 left-3 right-3 sm:left-auto sm:top-5 sm:right-5 z-[100] flex flex-col space-y-2.5 sm:max-w-sm sm:w-full pointer-events-none"></div>
 
     <!-- ================================================================= -->
-    <!-- 1. HALAMAN LOGIN (Foto 3)                                         -->
+    <!-- 0. LANDING PAGE (Halaman Awal - /)                                -->
     <!-- ================================================================= -->
-    <div id="view-login" class="min-h-screen flex items-center justify-center p-3 sm:p-4 bg-slate-100 relative">
-        <!-- Floating Theme Switcher on Login Page -->
+    <div id="view-landing" class="{{ ($initialRoute ?? 'landing') === 'landing' ? '' : 'hidden' }} min-h-screen bg-slate-100 text-slate-800 flex flex-col">
+        <!-- Top Navigation -->
+        <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+                <a href="/" onclick="navigateToLanding(event)" class="flex items-center space-x-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-600/25 shrink-0">
+                        <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-sm sm:text-base font-extrabold tracking-tight text-slate-800 uppercase leading-none">IZINKU</div>
+                        <div class="text-[10px] font-bold text-blue-600 truncate mt-0.5">SMK Negeri 1 • Perizinan Siswa</div>
+                    </div>
+                </a>
+
+                <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
+                    <button type="button" onclick="toggleTheme()" class="px-2.5 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-xl text-slate-700 transition-all flex items-center space-x-1.5 text-xs font-bold" title="Ubah Tema (Terang / Gelap)">
+                        <i id="theme-landing-icon" data-lucide="moon" class="w-4 h-4 text-blue-600"></i>
+                        <span id="theme-landing-label" class="hidden sm:inline">Mode Gelap</span>
+                    </button>
+                    <a href="/login" id="landing-nav-cta" onclick="handleLandingPrimaryAction(event)" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/25 transition-all flex items-center space-x-1.5">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        <span id="landing-nav-cta-text">Masuk Sistem</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-10 pb-12 md:pt-16 md:pb-16">
+            <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xl p-6 sm:p-10 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-700">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 mr-1.5"></i>
+                        Platform Digital Perizinan Keluar Masuk Siswa
+                    </span>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-800 tracking-tight leading-tight">
+                        Pantau &amp; Kelola Izin Keluar Masuk Siswa Lebih Tertib, Cepat, dan Transparan
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed">
+                        <b class="text-slate-700">IZINKU</b> adalah aplikasi web terpadu untuk menggantikan surat izin kertas di sekolah. Mulai dari pengajuan izin siswa, verifikasi Guru Piket, konfirmasi gerbang oleh Satpam, hingga rekapitulasi laporan dan pengelolaan data oleh Administrator dalam satu sistem real-time.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                        <a href="/login" id="landing-hero-cta" onclick="handleLandingPrimaryAction(event)" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center space-x-2">
+                            <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
+                            <span id="landing-hero-cta-text">Masuk ke Portal Login</span>
+                        </a>
+                        <a href="#fitur-web" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center space-x-2">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-blue-600"></i>
+                            <span>Pelajari Fitur Web</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-1.5">
+                        <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-xs font-extrabold text-slate-800">Jam Operasional</div>
+                        <div class="text-[11px] text-slate-500 font-medium">Terbatas 07:00 – 15:30 WIB dengan validasi jam kembali otomatis.</div>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-1.5">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-xs font-extrabold text-slate-800">Approval Terkontrol</div>
+                        <div class="text-[11px] text-slate-500 font-medium">Persetujuan izin hanya diproses oleh Guru Piket berwenang.</div>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-1.5">
+                        <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-xs font-extrabold text-slate-800">Deteksi Terlambat</div>
+                        <div class="text-[11px] text-slate-500 font-medium">Otomatis menandai status TERLAMBAT jika melewati batas kembali.</div>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-1.5">
+                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-xs font-extrabold text-slate-800">Rekap per Kelas</div>
+                        <div class="text-[11px] text-slate-500 font-medium">Rekap izin terorganisir untuk Kelas 10, 11, 12 dan cetak laporan.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fungsi & Fitur Web Section -->
+        <section id="fitur-web" class="max-w-6xl mx-auto w-full px-4 sm:px-6 pb-12 space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-blue-100 text-blue-700">Fungsi &amp; Fitur Utama</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Satu Platform untuk Seluruh Alur Perizinan Sekolah</h2>
+                <p class="text-xs sm:text-sm text-slate-500 font-medium">Setiap pengguna login cukup menggunakan NISN/NIP, lalu sistem mengarahkan otomatis ke halaman sesuai perannya.</p>
+            </div>
+
+            <!-- 4 Role Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-sm font-extrabold text-slate-800">Siswa</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Mengajukan permohonan izin keluar dengan validasi waktu, memantau status persetujuan (Pending/Disetujui/Ditolak), serta melihat riwayat izin.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                        <i data-lucide="user-check" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-sm font-extrabold text-slate-800">Guru Piket</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Memproses persetujuan atau penolakan pengajuan izin siswa, mengonfirmasi kepulangan, melihat kalender izin, dan mencetak laporan.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-sm font-extrabold text-slate-800">Satpam Gerbang</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Memantau daftar siswa yang sedang di luar sekolah pada Pos Gerbang dan mencatat jam kembali aktual atau bypass manual.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                        <i data-lucide="settings" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-sm font-extrabold text-slate-800">Administrator</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Menambah data kelas, murid baru, dan petugas, memantau rekap izin per tingkatan kelas (10, 11, 12), serta mencetak laporan rekapitulasi.</p>
+                </div>
+            </div>
+
+            <!-- Alur Kerja Singkat -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-800 mb-4">Alur Penggunaan Sistem</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
+                        <div class="font-extrabold text-blue-600">01. Login NISN / NIP</div>
+                        <p class="text-slate-500 font-medium">Masuk melalui halaman login terpadu tanpa memilih peran secara manual.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
+                        <div class="font-extrabold text-blue-600">02. Pengajuan &amp; Validasi</div>
+                        <p class="text-slate-500 font-medium">Siswa mengisi jam keluar &amp; estimasi kembali (wajib setelah jam keluar) serta alasan izin.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
+                        <div class="font-extrabold text-blue-600">03. Persetujuan &amp; Gerbang</div>
+                        <p class="text-slate-500 font-medium">Guru Piket menyetujui izin, lalu Satpam/Guru mengonfirmasi saat siswa kembali.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
+                        <div class="font-extrabold text-blue-600">04. Rekap &amp; Audit</div>
+                        <p class="text-slate-500 font-medium">Admin memantau statistik, mengelola data siswa/kelas, dan mencetak arsip laporan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-auto border-t border-slate-200/80 bg-white/80 py-5 px-4 text-center text-xs text-slate-400 font-medium">
+            © 2026 IZINKU • SMK Negeri 1 — Platform Perizinan Keluar Masuk Siswa.
+        </footer>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- 1. HALAMAN LOGIN (/login)                                         -->
+    <!-- ================================================================= -->
+    <div id="view-login" class="{{ ($initialRoute ?? 'landing') === 'login' ? '' : 'hidden' }} min-h-screen flex items-center justify-center p-3 sm:p-4 bg-slate-100 relative">
+        <!-- Back to Landing & Floating Theme Switcher on Login Page -->
+        <div class="fixed top-3 left-3 sm:top-5 sm:left-5 z-40">
+            <a href="/" onclick="navigateToLanding(event)" class="px-3 py-1.5 sm:px-3.5 sm:py-2 bg-white/90 backdrop-blur-md border border-slate-200 rounded-xl sm:rounded-2xl shadow-lg hover:bg-white text-slate-700 transition-all inline-flex items-center space-x-1.5 text-[11px] sm:text-xs font-bold">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600"></i>
+                <span>Beranda</span>
+            </a>
+        </div>
         <div class="fixed top-3 right-3 sm:top-5 sm:right-5 z-40">
             <button onclick="toggleTheme()" class="px-3 py-1.5 sm:px-3.5 sm:py-2 bg-white/90 backdrop-blur-md border border-slate-200 rounded-xl sm:rounded-2xl shadow-lg hover:bg-white text-slate-700 transition-all flex items-center space-x-1.5 text-[11px] sm:text-xs font-bold" title="Ubah Tema (Terang / Gelap)">
                 <i id="theme-login-icon" data-lucide="moon" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600"></i>
@@ -377,19 +639,19 @@
 
                 <!-- SIDEBAR MENU: SISWA ONLY -->
                 <nav id="sidebar-siswa" class="p-4 space-y-1.5 font-medium text-sm hidden">
-                    <a href="#" onclick="switchTab('siswa-dashboard', event)" id="nav-siswa-dashboard" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold shadow-lg shadow-blue-600/25 transition-all">
+                    <a href="/siswa/dashboard" onclick="switchTab('siswa-dashboard', event)" id="nav-siswa-dashboard" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold shadow-lg shadow-blue-600/25 transition-all">
                         <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
                         <span>Dashboard</span>
                     </a>
-                    <a href="#" onclick="switchTab('siswa-ajukan', event)" id="nav-siswa-ajukan" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
+                    <a href="/siswa/ajukan" onclick="switchTab('siswa-ajukan', event)" id="nav-siswa-ajukan" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
                         <i data-lucide="plus-circle" class="w-5 h-5"></i>
                         <span>Ajukan Izin</span>
                     </a>
-                    <a href="#" onclick="switchTab('siswa-riwayat', event)" id="nav-siswa-riwayat" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
+                    <a href="/siswa/riwayat" onclick="switchTab('siswa-riwayat', event)" id="nav-siswa-riwayat" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
                         <i data-lucide="history" class="w-5 h-5"></i>
                         <span>Riwayat Izin</span>
                     </a>
-                    <a href="#" onclick="switchTab('siswa-profil', event)" id="nav-siswa-profil" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
+                    <a href="/siswa/profil" onclick="switchTab('siswa-profil', event)" id="nav-siswa-profil" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
                         <i data-lucide="user" class="w-5 h-5"></i>
                         <span>Profil</span>
                     </a>
@@ -397,19 +659,19 @@
 
                 <!-- SIDEBAR MENU: GURU PIKET ONLY -->
                 <nav id="sidebar-guru" class="p-4 space-y-1.5 font-medium text-sm hidden">
-                    <a href="#" onclick="switchTab('guru-dashboard', event)" id="nav-guru-dashboard" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold shadow-lg shadow-blue-600/25 transition-all">
+                    <a href="/guru/dashboard" onclick="switchTab('guru-dashboard', event)" id="nav-guru-dashboard" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold shadow-lg shadow-blue-600/25 transition-all">
                         <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
                         <span>Persetujuan Izin</span>
                     </a>
-                    <a href="#" onclick="switchTab('guru-aktif', event)" id="nav-guru-aktif" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
+                    <a href="/guru/aktif" onclick="switchTab('guru-aktif', event)" id="nav-guru-aktif" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
                         <i data-lucide="person-standing" class="w-5 h-5"></i>
                         <span>Siswa Di Luar</span>
                     </a>
-                    <a href="#" onclick="switchTab('guru-riwayat', event)" id="nav-guru-riwayat" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
+                    <a href="/guru/riwayat" onclick="switchTab('guru-riwayat', event)" id="nav-guru-riwayat" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
                         <i data-lucide="history" class="w-5 h-5"></i>
                         <span>Riwayat &amp; Bypass</span>
                     </a>
-                    <a href="#" onclick="switchTab('guru-laporan', event)" id="nav-guru-laporan" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
+                    <a href="/guru/laporan" onclick="switchTab('guru-laporan', event)" id="nav-guru-laporan" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
                         <i data-lucide="calendar" class="w-5 h-5"></i>
                         <span>Kalender Laporan</span>
                     </a>
@@ -417,11 +679,11 @@
 
                 <!-- SIDEBAR MENU: SATPAM GERBANG ONLY -->
                 <nav id="sidebar-satpam" class="p-4 space-y-1.5 font-medium text-sm hidden">
-                    <a href="#" onclick="switchTab('satpam-aktif', event)" id="nav-satpam-aktif" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold shadow-lg shadow-blue-600/25 transition-all">
+                    <a href="/satpam/aktif" onclick="switchTab('satpam-aktif', event)" id="nav-satpam-aktif" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold shadow-lg shadow-blue-600/25 transition-all">
                         <i data-lucide="shield-check" class="w-5 h-5"></i>
                         <span>Pos Gerbang</span>
                     </a>
-                    <a href="#" onclick="switchTab('satpam-riwayat', event)" id="nav-satpam-riwayat" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
+                    <a href="/satpam/riwayat" onclick="switchTab('satpam-riwayat', event)" id="nav-satpam-riwayat" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
                         <i data-lucide="clipboard-check" class="w-5 h-5"></i>
                         <span>Riwayat Kepulangan</span>
                     </a>
@@ -429,27 +691,27 @@
 
                 <!-- SIDEBAR MENU: ADMIN ONLY -->
                 <nav id="sidebar-admin" class="p-4 space-y-1.5 font-medium text-sm hidden">
-                    <a href="#" onclick="switchTab('admin-dashboard', event)" id="nav-admin-dashboard" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold shadow-lg shadow-blue-600/25 transition-all">
+                    <a href="/admin/dashboard" onclick="switchTab('admin-dashboard', event)" id="nav-admin-dashboard" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold shadow-lg shadow-blue-600/25 transition-all">
                         <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
                         <span>Dashboard</span>
                     </a>
-                    <a href="#" onclick="switchTab('admin-siswa', event)" id="nav-admin-siswa" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
+                    <a href="/admin/siswa" onclick="switchTab('admin-siswa', event)" id="nav-admin-siswa" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
                         <i data-lucide="users" class="w-5 h-5"></i>
                         <span>Kelola Siswa</span>
                     </a>
-                    <a href="#" onclick="switchTab('admin-guru', event)" id="nav-admin-guru" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
+                    <a href="/admin/guru" onclick="switchTab('admin-guru', event)" id="nav-admin-guru" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
                         <i data-lucide="user-check" class="w-5 h-5"></i>
-                        <span>Kelola Guru</span>
+                        <span>Kelola User &amp; Petugas</span>
                     </a>
-                    <a href="#" onclick="switchTab('admin-kelas', event)" id="nav-admin-kelas" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
+                    <a href="/admin/kelas" onclick="switchTab('admin-kelas', event)" id="nav-admin-kelas" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
                         <i data-lucide="school" class="w-5 h-5"></i>
                         <span>Kelola Kelas</span>
                     </a>
-                    <a href="#" onclick="switchTab('admin-laporan', event)" id="nav-admin-laporan" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
+                    <a href="/admin/laporan" onclick="switchTab('admin-laporan', event)" id="nav-admin-laporan" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
                         <i data-lucide="file-text" class="w-5 h-5"></i>
                         <span>Rekap Laporan</span>
                     </a>
-                    <a href="#" onclick="switchTab('admin-pengaturan', event)" id="nav-admin-pengaturan" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
+                    <a href="/admin/pengaturan" onclick="switchTab('admin-pengaturan', event)" id="nav-admin-pengaturan" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/70 hover:text-white transition-all">
                         <i data-lucide="settings" class="w-5 h-5"></i>
                         <span>Pengaturan</span>
                     </a>
@@ -498,16 +760,18 @@
                                 </button>
                             </div>
 
-                            <div class="p-3.5 hover:bg-slate-50/80 transition-colors flex items-start space-x-3 cursor-pointer text-xs" onclick="switchTab(getDefaultDashboardTab(loggedUserRole))">
-                                <div id="notif-icon-bg" class="w-9 h-9 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
-                                    <i data-lucide="clock" class="w-5 h-5"></i>
-                                </div>
-                                <div class="flex-1">
-                                    <div class="flex items-center justify-between mb-0.5">
-                                        <span id="notif-item-title" class="font-extrabold text-slate-800">Pengajuan Izin PENDING</span>
-                                        <span id="notif-item-time" class="text-[10px] text-slate-400 font-medium">Baru saja</span>
+                            <div id="notif-list-container" class="max-h-72 overflow-y-auto divide-y divide-slate-100">
+                                <div class="p-3.5 hover:bg-slate-50/80 transition-colors flex items-start space-x-3 cursor-pointer text-xs" onclick="switchTab(getDefaultDashboardTab(loggedUserRole))">
+                                    <div id="notif-icon-bg" class="w-9 h-9 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                                        <i data-lucide="clock" class="w-5 h-5"></i>
                                     </div>
-                                    <p id="notif-item-desc" class="text-slate-500 leading-snug">Pengajuan izin keluar Anda sedang menunggu persetujuan guru piket.</p>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between mb-0.5">
+                                            <span id="notif-item-title" class="font-extrabold text-slate-800">Pengajuan Izin PENDING</span>
+                                            <span id="notif-item-time" class="text-[10px] text-slate-400 font-medium">Baru saja</span>
+                                        </div>
+                                        <p id="notif-item-desc" class="text-slate-500 leading-snug">Pengajuan izin keluar Anda sedang menunggu persetujuan guru piket.</p>
+                                    </div>
                                 </div>
                             </div>
 
@@ -694,11 +958,15 @@
                         </div>
 
                         <!-- Action buttons according to status -->
-                        <div id="blocked-action-container" class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+                        <div id="blocked-action-container" class="flex flex-col sm:flex-row flex-wrap items-center gap-3 pt-2">
                             <div id="info-blocked-konfirmasi" class="hidden w-full sm:w-auto px-4 py-2.5 bg-blue-50 border border-blue-200 text-blue-800 rounded-xl font-semibold text-xs flex items-center space-x-2">
                                 <i data-lucide="shield-check" class="w-4 h-4 shrink-0 text-blue-600"></i>
                                 <span>Saat tiba kembali di sekolah, silakan lapor ke <b>Guru Piket</b> atau <b>Satpam Gerbang</b> untuk konfirmasi kepulangan.</span>
                             </div>
+                            <button id="btn-blocked-lapor-gerbang" type="button" onclick="openLaporGerbangModal()" class="hidden w-full sm:w-auto px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-xs shadow-md shadow-blue-600/20 transition-all flex items-center justify-center space-x-1.5">
+                                <i data-lucide="megaphone" class="w-4 h-4"></i>
+                                <span>Hubungi Guru / Satpam (Di Depan Gerbang)</span>
+                            </button>
                             <button id="btn-blocked-batal" onclick="handleBatalPendingActivePermit()" class="w-full sm:w-auto px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold text-xs shadow-md shadow-rose-600/20 transition-all flex items-center justify-center space-x-1.5">
                                 <i data-lucide="x-circle" class="w-4 h-4"></i>
                                 <span>Batalkan Pengajuan Izin Ini</span>
@@ -870,6 +1138,8 @@
                         </span>
                     </div>
 
+                    <div id="guru-gerbang-alert-banner-dash" class="hidden space-y-2.5"></div>
+
                     <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
                         <div id="guru-pending-mobile-list" class="md:hidden divide-y divide-slate-100"></div>
                         <div class="hidden md:block overflow-x-auto">
@@ -905,6 +1175,8 @@
                             </span>
                         </div>
                     </div>
+
+                    <div id="guru-gerbang-alert-banner-aktif" class="hidden space-y-2.5"></div>
 
                     <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
                         <div id="guru-aktif-mobile-list" class="md:hidden divide-y divide-slate-100"></div>
@@ -1117,6 +1389,8 @@
                         </div>
                     </div>
 
+                    <div id="satpam-gerbang-alert-banner" class="hidden space-y-2.5"></div>
+
                     <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
                         <div id="satpam-aktif-mobile-list" class="md:hidden divide-y divide-slate-100"></div>
                         <div class="hidden md:block overflow-x-auto">
@@ -1174,8 +1448,8 @@
                 <div id="tab-admin-dashboard" class="tab-content hidden space-y-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                            <h2 class="text-2xl font-extrabold text-slate-800">Admin Dashboard — Monitoring Perizinan</h2>
-                            <p class="text-xs text-slate-500 font-medium">Pantau seluruh perizinan siswa secara real-time. Siswa dengan status DISETUJUI yang melewati jam kembali otomatis ditandai merah berlabel TERLAMBAT.</p>
+                            <h2 class="text-2xl font-extrabold text-slate-800">Admin Dashboard — Rekap &amp; Monitoring Perizinan</h2>
+                            <p class="text-xs text-slate-500 font-medium">Rekapitulasi dan pemantauan seluruh perizinan siswa secara real-time (persetujuan dan konfirmasi gerbang diproses oleh Guru Piket / Satpam).</p>
                         </div>
                         <span id="admin-terlambat-alert-pill" class="hidden px-3.5 py-1.5 bg-rose-600 text-white rounded-xl text-xs font-extrabold shadow-sm animate-pulse">
                             0 Siswa Terlambat
@@ -1230,7 +1504,7 @@
                                         <th class="py-3.5 px-5">Jam Keluar</th>
                                         <th class="py-3.5 px-5">Batas Kembali</th>
                                         <th class="py-3.5 px-5 text-center">Status</th>
-                                        <th class="py-3.5 px-5 text-center">Tindakan</th>
+                                        <th class="py-3.5 px-5 text-center">Detail</th>
                                     </tr>
                                 </thead>
                                 <tbody id="admin-monitoring-table-body" class="divide-y divide-slate-100 font-medium">
@@ -1241,9 +1515,15 @@
                 </div>
 
                 <div id="tab-admin-siswa" class="tab-content hidden space-y-4 md:space-y-6">
-                    <div>
-                        <h2 class="text-lg sm:text-2xl font-bold text-slate-800">Kelola Data Siswa</h2>
-                        <p class="text-xs text-slate-500 font-medium">Daftar akun siswa terdaftar berdasarkan NISN.</p>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg sm:text-2xl font-bold text-slate-800">Kelola Data Siswa</h2>
+                            <p class="text-xs text-slate-500 font-medium">Daftar akun siswa terdaftar berdasarkan NISN.</p>
+                        </div>
+                        <button type="button" onclick="openTambahUserModal('siswa')" class="self-start sm:self-auto px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/20 flex items-center space-x-1.5 transition-all">
+                            <i data-lucide="user-plus" class="w-4 h-4"></i>
+                            <span>Tambah Murid Baru</span>
+                        </button>
                     </div>
                     <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
                         <div id="admin-users-siswa-mobile" class="md:hidden divide-y divide-slate-100"></div>
@@ -1264,9 +1544,15 @@
                 </div>
 
                 <div id="tab-admin-guru" class="tab-content hidden space-y-4 md:space-y-6">
-                    <div>
-                        <h2 class="text-lg sm:text-2xl font-bold text-slate-800">Kelola Guru Piket & Satpam Gerbang</h2>
-                        <p class="text-xs text-slate-500 font-medium">Daftar petugas yang memiliki wewenang persetujuan dan konfirmasi kepulangan.</p>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg sm:text-2xl font-bold text-slate-800">Kelola Data User &amp; Petugas</h2>
+                            <p class="text-xs text-slate-500 font-medium">Daftar akun Guru Piket, Satpam Gerbang, dan Administrator.</p>
+                        </div>
+                        <button type="button" onclick="openTambahUserModal('guru')" class="self-start sm:self-auto px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/20 flex items-center space-x-1.5 transition-all">
+                            <i data-lucide="user-plus" class="w-4 h-4"></i>
+                            <span>Tambah User / Petugas</span>
+                        </button>
                     </div>
                     <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
                         <div id="admin-users-staff-mobile" class="md:hidden divide-y divide-slate-100"></div>
@@ -1287,9 +1573,15 @@
                 </div>
 
                 <div id="tab-admin-kelas" class="tab-content hidden space-y-4 md:space-y-6">
-                    <div>
-                        <h2 class="text-lg sm:text-2xl font-bold text-slate-800">Rekap Perizinan per Kelas</h2>
-                        <p class="text-xs text-slate-500 font-medium">Pilih tingkatan kelas (10, 11, atau 12) untuk melihat daftar izin siswa dari berbagai jurusan.</p>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg sm:text-2xl font-bold text-slate-800">Rekap Perizinan per Kelas</h2>
+                            <p class="text-xs text-slate-500 font-medium">Pilih tingkatan kelas (10, 11, atau 12) untuk melihat daftar izin siswa dari berbagai jurusan, atau tambahkan kelas baru.</p>
+                        </div>
+                        <button type="button" onclick="openTambahKelasModal()" class="self-start sm:self-auto px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/20 flex items-center space-x-1.5 transition-all">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span>Tambah Kelas</span>
+                        </button>
                     </div>
                     <div id="admin-kelas-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4"></div>
 
@@ -1526,6 +1818,149 @@
         </div>
     </div>
 
+    <!-- MODAL: Tambah User Baru (Admin Only) -->
+    <div id="modal-tambah-user" onclick="if (event.target === this) closeTambahUserModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4 modal-pop-animate">
+            <div class="flex justify-between items-center pb-3 border-b border-slate-100">
+                <div>
+                    <h3 class="text-base font-extrabold text-slate-800">Tambah User / Akun Baru</h3>
+                    <p class="text-[11px] text-slate-500 font-medium">Tambahkan murid baru, guru piket, satpam, atau admin.</p>
+                </div>
+                <button type="button" onclick="closeTambahUserModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitTambahUser(event)" class="space-y-3.5 text-xs">
+                <div>
+                    <label for="add-user-role" class="block font-bold text-slate-700 mb-1">Peran / Role</label>
+                    <select id="add-user-role" onchange="syncTambahUserRoleField()" required class="w-full p-2.5 bg-white border border-slate-200 rounded-xl font-semibold text-slate-800">
+                        <option value="siswa">Siswa / Murid Baru</option>
+                        <option value="guru">Guru Piket</option>
+                        <option value="satpam">Satpam Gerbang</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="add-user-name" class="block font-bold text-slate-700 mb-1">Nama Lengkap</label>
+                    <input type="text" id="add-user-name" required placeholder="Contoh: Rina Kurniawati" class="w-full p-2.5 bg-white border border-slate-200 rounded-xl font-semibold text-slate-800">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label id="add-user-id-label" for="add-user-nisn-nip" class="block font-bold text-slate-700 mb-1">NISN</label>
+                        <input type="text" id="add-user-nisn-nip" required placeholder="Contoh: 0076543299" class="w-full p-2.5 bg-white border border-slate-200 rounded-xl font-semibold text-slate-800">
+                    </div>
+                    <div id="add-user-kelas-wrapper">
+                        <label for="add-user-kelas" class="block font-bold text-slate-700 mb-1">Kelas</label>
+                        <select id="add-user-kelas" class="w-full p-2.5 bg-white border border-slate-200 rounded-xl font-semibold text-slate-800"></select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="add-user-email" class="block font-bold text-slate-700 mb-1">Email</label>
+                    <input type="email" id="add-user-email" required placeholder="Contoh: rina@smkn1.sch.id" class="w-full p-2.5 bg-white border border-slate-200 rounded-xl font-semibold text-slate-800">
+                </div>
+
+                <div>
+                    <label for="add-user-password" class="block font-bold text-slate-700 mb-1">Password Awal</label>
+                    <input type="password" id="add-user-password" minlength="6" required placeholder="Minimal 6 karakter" class="w-full p-2.5 bg-white border border-slate-200 rounded-xl font-semibold text-slate-800">
+                </div>
+
+                <div class="pt-2 flex justify-end space-x-2">
+                    <button type="button" onclick="closeTambahUserModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold">Batal</button>
+                    <button type="submit" id="btn-submit-tambah-user" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold shadow-sm">Simpan User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Tambah Kelas Baru (Admin Only) -->
+    <div id="modal-tambah-kelas" onclick="if (event.target === this) closeTambahKelasModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4 modal-pop-animate">
+            <div class="flex justify-between items-center pb-3 border-b border-slate-100">
+                <div>
+                    <h3 class="text-base font-extrabold text-slate-800">Tambah Kelas Baru</h3>
+                    <p class="text-[11px] text-slate-500 font-medium">Daftarkan kelas baru untuk tingkatan 10, 11, atau 12.</p>
+                </div>
+                <button type="button" onclick="closeTambahKelasModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitTambahKelas(event)" class="space-y-3.5 text-xs">
+                <div>
+                    <label for="add-kelas-tingkat" class="block font-bold text-slate-700 mb-1">Tingkat Kelas</label>
+                    <select id="add-kelas-tingkat" onchange="updateTambahKelasPreview()" required class="w-full p-2.5 bg-white border border-slate-200 rounded-xl font-semibold text-slate-800">
+                        <option value="10">Kelas 10 (Tingkat X)</option>
+                        <option value="11">Kelas 11 (Tingkat XI)</option>
+                        <option value="12">Kelas 12 (Tingkat XII)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="add-kelas-jurusan" class="block font-bold text-slate-700 mb-1">Nama Jurusan / Rombel</label>
+                    <input type="text" id="add-kelas-jurusan" oninput="updateTambahKelasPreview()" required placeholder="Contoh: RPL 1, TKJ 2, TKR, AKL" class="w-full p-2.5 bg-white border border-slate-200 rounded-xl font-semibold text-slate-800">
+                </div>
+
+                <div class="p-3 rounded-xl bg-blue-50 border border-blue-200/80 text-[11px] text-blue-800 font-semibold">
+                    Nama kelas yang akan disimpan: <b id="add-kelas-preview">X ...</b>
+                </div>
+
+                <div class="pt-2 flex justify-end space-x-2">
+                    <button type="button" onclick="closeTambahKelasModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold">Batal</button>
+                    <button type="submit" id="btn-submit-tambah-kelas" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold shadow-sm">Simpan Kelas</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Siswa Lapor Sudah di Depan Gerbang (Hubungi Guru Piket / Satpam) -->
+    <div id="modal-lapor-gerbang" onclick="if (event.target === this) closeLaporGerbangModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4 modal-pop-animate">
+            <div class="flex justify-between items-center pb-3 border-b border-slate-100">
+                <div>
+                    <h3 class="text-base font-extrabold text-slate-800">Lapor Sudah di Depan Gerbang</h3>
+                    <p class="text-[11px] text-slate-500 font-medium">Kirim pemberitahuan ke Guru Piket atau Satpam bahwa Anda sudah kembali dan menunggu gerbang dibuka.</p>
+                </div>
+                <button type="button" onclick="closeLaporGerbangModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitLaporGerbang(event)" class="space-y-3.5 text-xs">
+                <input type="hidden" id="lapor-gerbang-permit-id" value="">
+
+                <div>
+                    <label for="lapor-gerbang-tujuan" class="block font-bold text-slate-700 mb-1">Hubungi Siapa?</label>
+                    <select id="lapor-gerbang-tujuan" required class="w-full p-2.5 bg-white border border-slate-200 rounded-xl font-semibold text-slate-800">
+                        <option value="keduanya">Guru Piket &amp; Satpam Gerbang (Keduanya)</option>
+                        <option value="guru">Guru Piket Saja</option>
+                        <option value="satpam">Satpam Gerbang Saja</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="lapor-gerbang-pesan" class="block font-bold text-slate-700 mb-1">Pesan Singkat (Opsional)</label>
+                    <textarea id="lapor-gerbang-pesan" rows="3" maxlength="300" placeholder="Contoh: Saya sudah tiba di depan gerbang sekolah, mohon bantuannya untuk membukakan gerbang." class="w-full p-2.5 bg-white border border-slate-200 rounded-xl font-medium text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"></textarea>
+                </div>
+
+                <div class="p-3 rounded-xl bg-blue-50 border border-blue-200/80 text-[11px] text-blue-800 font-medium leading-relaxed">
+                    Pemberitahuan ini akan muncul langsung di dashboard petugas yang dipilih agar mereka tahu Anda sudah kembali di depan gerbang meskipun gerbang belum dibuka.
+                </div>
+
+                <div class="pt-2 flex justify-end space-x-2">
+                    <button type="button" onclick="closeLaporGerbangModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold">Batal</button>
+                    <button type="submit" id="btn-submit-lapor-gerbang" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold shadow-sm flex items-center space-x-1.5">
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        <span>Kirim Pemberitahuan</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- MODAL: Konfirmasi Logout Modern & Informatif -->
     <div id="modal-logout-confirm" onclick="if (event.target === this) closeLogoutModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4 hidden">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200/80 text-center space-y-4 modal-pop-animate">
@@ -1574,9 +2009,82 @@
     <!-- SCRIPT LOGIC (FORM SUBMIT & REALTIME GURU PIKET SYNC ENGINE)     -->
     <!-- ================================================================= -->
     <script>
+        const INITIAL_ROUTE = @json($initialRoute ?? 'landing');
+        const TAB_URL_MAP = {
+            'siswa-dashboard': '/siswa/dashboard',
+            'siswa-ajukan': '/siswa/ajukan',
+            'siswa-riwayat': '/siswa/riwayat',
+            'siswa-profil': '/siswa/profil',
+            'guru-dashboard': '/guru/dashboard',
+            'guru-aktif': '/guru/aktif',
+            'guru-riwayat': '/guru/riwayat',
+            'guru-laporan': '/guru/laporan',
+            'satpam-aktif': '/satpam/aktif',
+            'satpam-riwayat': '/satpam/riwayat',
+            'admin-dashboard': '/admin/dashboard',
+            'admin-siswa': '/admin/siswa',
+            'admin-guru': '/admin/guru',
+            'admin-kelas': '/admin/kelas',
+            'admin-laporan': '/admin/laporan',
+            'admin-pengaturan': '/admin/pengaturan',
+        };
+        const PATH_TO_TAB_MAP = Object.fromEntries(
+            Object.entries(TAB_URL_MAP).map(([tab, path]) => [path, tab])
+        );
+
         let currentUser = null;
         let loggedUserRole = null;
         let adminUsersList = [];
+        let adminKelasList = [];
+
+        function pushUrlState(path, replace = false) {
+            if (!path || window.location.pathname === path) return;
+            if (replace) {
+                window.history.replaceState({ path }, '', path);
+            } else {
+                window.history.pushState({ path }, '', path);
+            }
+        }
+
+        function canRoleAccessTab(role, tabId) {
+            if (!role || !tabId || !TAB_URL_MAP[tabId]) return false;
+            return tabId.startsWith(role + '-');
+        }
+
+        function updateLandingCtaState() {
+            const navText = document.getElementById('landing-nav-cta-text');
+            const heroText = document.getElementById('landing-hero-cta-text');
+            const navBtn = document.getElementById('landing-nav-cta');
+            const heroBtn = document.getElementById('landing-hero-cta');
+            if (currentUser) {
+                const targetUrl = TAB_URL_MAP[getDefaultDashboardTab(currentUser.role)] || '/dashboard';
+                if (navText) navText.textContent = 'Buka Dashboard';
+                if (heroText) heroText.textContent = 'Lanjut ke Dashboard';
+                if (navBtn) navBtn.setAttribute('href', targetUrl);
+                if (heroBtn) heroBtn.setAttribute('href', targetUrl);
+            } else {
+                if (navText) navText.textContent = 'Masuk Sistem';
+                if (heroText) heroText.textContent = 'Masuk ke Portal Login';
+                if (navBtn) navBtn.setAttribute('href', '/login');
+                if (heroBtn) heroBtn.setAttribute('href', '/login');
+            }
+        }
+
+        function navigateToLanding(event) {
+            if (event) event.preventDefault();
+            showView('landing', true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleLandingPrimaryAction(event) {
+            if (event) event.preventDefault();
+            if (currentUser) {
+                showView('dashboard', false);
+                switchTab(getDefaultDashboardTab(currentUser.role));
+            } else {
+                showView('login', true);
+            }
+        }
 
         function getJakartaNowParts() {
             const now = new Date();
@@ -1665,12 +2173,21 @@
                 isBypass: Boolean(item.is_bypass),
                 dikonfirmasiOleh: item.dikonfirmasi_oleh || '',
                 catatanBypass: item.catatan_bypass || '',
-                isTerlambat: Boolean(item.is_terlambat)
+                isTerlambat: Boolean(item.is_terlambat),
+                sudahDiGerbang: Boolean(item.sudah_di_gerbang),
+                tujuanLaporGerbang: item.tujuan_lapor_gerbang || '',
+                waktuLaporGerbang: item.waktu_lapor_gerbang || '',
+                pesanGerbang: item.pesan_gerbang || '',
+                createdAt: item.created_at || ''
             };
         }
 
         function getSortedMasterDatabase() {
             return [...masterArchiveDatabase].sort((a, b) => {
+                const createdCmp = (b.createdAt || '').localeCompare(a.createdAt || '');
+                if (createdCmp !== 0) return createdCmp;
+                const idDiff = Number(b.id || 0) - Number(a.id || 0);
+                if (idDiff !== 0) return idDiff;
                 if (b.tanggal !== a.tanggal) {
                     return b.tanggal.localeCompare(a.tanggal);
                 }
@@ -1739,6 +2256,143 @@
             renderAdminManagementTables();
         }
 
+        let notifiedGateAlertKeys = new Set();
+        let hasInitializedGateAlerts = false;
+
+        function getGateTargetLabel(tujuan) {
+            if (tujuan === 'guru') return 'Guru Piket';
+            if (tujuan === 'satpam') return 'Satpam Gerbang';
+            return 'Guru Piket & Satpam';
+        }
+
+        function getGateAlertsForRole(role) {
+            if (role !== 'guru' && role !== 'satpam') return [];
+            return getSortedMasterDatabase().filter(item =>
+                item.status === 'DISETUJUI' &&
+                item.sudahDiGerbang &&
+                (item.tujuanLaporGerbang === role || item.tujuanLaporGerbang === 'keduanya' || !item.tujuanLaporGerbang)
+            );
+        }
+
+        function checkIncomingGateAlerts(isPolling = false) {
+            if (!currentUser || (currentUser.role !== 'guru' && currentUser.role !== 'satpam')) return;
+            const alerts = getGateAlertsForRole(currentUser.role);
+            alerts.forEach(item => {
+                const key = `${item.id}:${item.waktuLaporGerbang}:${item.tujuanLaporGerbang}`;
+                if (!notifiedGateAlertKeys.has(key)) {
+                    notifiedGateAlertKeys.add(key);
+                    if (isPolling && hasInitializedGateAlerts) {
+                        showToast(
+                            'info',
+                            'Siswa di Depan Gerbang!',
+                            `${item.nama} (${item.kelas}) sudah tiba di depan gerbang pukul ${item.waktuLaporGerbang || '-'} WIB dan menunggu gerbang dibuka.`
+                        );
+                    }
+                }
+            });
+            hasInitializedGateAlerts = true;
+        }
+
+        function renderPetugasNotificationBell() {
+            if (!currentUser || (currentUser.role !== 'guru' && currentUser.role !== 'satpam')) return;
+            const container = document.getElementById('notif-list-container');
+            const countBadge = document.getElementById('notif-count-badge');
+            const badgeDot = document.getElementById('notif-badge-dot');
+            const footerSub = document.getElementById('notif-footer-sub');
+            if (!container) return;
+
+            const alerts = getGateAlertsForRole(currentUser.role);
+            const targetTab = currentUser.role === 'guru' ? 'guru-aktif' : 'satpam-aktif';
+
+            if (countBadge) countBadge.textContent = `${alerts.length} Baru`;
+            if (badgeDot) badgeDot.classList.toggle('hidden', alerts.length === 0);
+            if (footerSub) {
+                footerSub.textContent = alerts.length > 0
+                    ? 'Klik notifikasi untuk membuka daftar siswa & konfirmasi masuk'
+                    : 'Belum ada siswa melapor di depan gerbang';
+            }
+
+            if (alerts.length === 0) {
+                container.innerHTML = `
+                    <div class="p-4 text-center text-xs text-slate-400 font-medium">
+                        Tidak ada pemberitahuan siswa di depan gerbang saat ini.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = alerts.map(item => `
+                <div class="p-3.5 hover:bg-slate-50/80 transition-colors flex items-start space-x-3 cursor-pointer text-xs" onclick="switchTab('${targetTab}'); toggleNotificationDropdown(event);">
+                    <div class="w-9 h-9 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                        <i data-lucide="megaphone" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2 mb-0.5">
+                            <span class="font-extrabold text-slate-800 truncate">${escapeHtml(item.nama)} (${escapeHtml(item.kelas)})</span>
+                            <span class="text-[10px] text-blue-600 font-bold shrink-0">${escapeHtml(item.waktuLaporGerbang || '-')} WIB</span>
+                        </div>
+                        <p class="text-slate-500 leading-snug line-clamp-2">${escapeHtml(item.pesanGerbang || 'Sudah berada di depan gerbang sekolah.')}</p>
+                        <div class="text-[10px] text-amber-600 font-bold mt-1">Menunggu gerbang dibuka (${escapeHtml(getGateTargetLabel(item.tujuanLaporGerbang))})</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderGateAlertBanners(role) {
+            const alerts = getGateAlertsForRole(role);
+            const containerIds = role === 'guru'
+                ? ['guru-gerbang-alert-banner-dash', 'guru-gerbang-alert-banner-aktif']
+                : ['satpam-gerbang-alert-banner'];
+
+            const markup = alerts.length === 0 ? '' : `
+                <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center space-x-2 text-blue-800">
+                            <span class="w-7 h-7 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 animate-pulse">
+                                <i data-lucide="megaphone" class="w-4 h-4"></i>
+                            </span>
+                            <div>
+                                <div class="text-xs sm:text-sm font-extrabold">Pemberitahuan Siswa Sudah di Depan Gerbang (${alerts.length})</div>
+                                <div class="text-[11px] text-blue-700 font-medium">Siswa berikut sudah kembali namun gerbang belum dibuka / belum dikonfirmasi masuk.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        ${alerts.map(item => `
+                            <div class="bg-white rounded-xl p-3 border border-blue-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+                                <div class="min-w-0 space-y-0.5">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span class="font-extrabold text-slate-800">${escapeHtml(item.nama)}</span>
+                                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold text-[10px]">${escapeHtml(item.kelas)}</span>
+                                        <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-extrabold text-[10px]">Tiba ${escapeHtml(item.waktuLaporGerbang || '-')} WIB</span>
+                                        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">Ke: ${escapeHtml(getGateTargetLabel(item.tujuanLaporGerbang))}</span>
+                                    </div>
+                                    <div class="text-[11px] text-slate-600">${escapeHtml(item.pesanGerbang || 'Siswa sudah berada di depan gerbang sekolah.')}</div>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" onclick="konfirmasiTibaPetugas(${item.id})" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-[11px] font-bold shadow-sm whitespace-nowrap">
+                                        Konfirmasi Masuk
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            containerIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (alerts.length === 0) {
+                    el.classList.add('hidden');
+                    el.innerHTML = '';
+                } else {
+                    el.classList.remove('hidden');
+                    el.innerHTML = markup;
+                }
+            });
+        }
+
         function renderAllRoleViews() {
             if (loggedUserRole === 'siswa') {
                 renderSiswaDashboard();
@@ -1748,8 +2402,10 @@
                 renderGuruRiwayat();
                 renderCalendarGrid();
                 renderLaporanTable();
+                renderPetugasNotificationBell();
             } else if (loggedUserRole === 'satpam') {
                 renderSatpamTables();
+                renderPetugasNotificationBell();
             } else if (loggedUserRole === 'admin') {
                 renderAdminDashboard();
                 renderAdminManagementTables();
@@ -1757,7 +2413,7 @@
             }
         }
 
-        async function fetchPerizinanFromApi() {
+        async function fetchPerizinanFromApi(isPolling = false) {
             if (!currentUser) return;
             try {
                 const res = await fetch('/api/perizinan', {
@@ -1767,6 +2423,7 @@
                     const result = await res.json();
                     if (result.success && Array.isArray(result.data)) {
                         masterArchiveDatabase = result.data.map(mapPermitFromApi);
+                        checkIncomingGateAlerts(isPolling);
                         renderAllRoleViews();
                     }
                 } else if (res.status === 401) {
@@ -1795,6 +2452,202 @@
             } catch (err) {
                 console.error('Gagal memuat daftar pengguna:', err);
             }
+        }
+
+        async function fetchKelasForAdmin() {
+            if (!currentUser || currentUser.role !== 'admin') return;
+            try {
+                const res = await fetch('/api/kelas', {
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (res.ok) {
+                    const result = await res.json();
+                    if (result.success && Array.isArray(result.data)) {
+                        adminKelasList = result.data;
+                        populateTambahUserKelasSelect();
+                        renderAdminKelasSection();
+                    }
+                }
+            } catch (err) {
+                console.error('Gagal memuat daftar kelas:', err);
+            }
+        }
+
+        function populateTambahUserKelasSelect() {
+            const select = document.getElementById('add-user-kelas');
+            if (!select) return;
+            const prevVal = select.value;
+            const classNames = [...new Set([
+                ...adminKelasList.map(k => k.nama),
+                ...adminUsersList.filter(u => u.kelas && u.kelas !== '-').map(u => u.kelas),
+            ])];
+
+            if (classNames.length === 0) {
+                select.innerHTML = `<option value="">-- Belum ada kelas (tambahkan di Kelola Kelas) --</option>`;
+            } else {
+                select.innerHTML = classNames.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join('');
+                if (prevVal && classNames.includes(prevVal)) {
+                    select.value = prevVal;
+                }
+            }
+        }
+
+        function syncTambahUserRoleField() {
+            const role = document.getElementById('add-user-role')?.value || 'siswa';
+            const kelasWrapper = document.getElementById('add-user-kelas-wrapper');
+            const kelasSelect = document.getElementById('add-user-kelas');
+            const idLabel = document.getElementById('add-user-id-label');
+            const idInput = document.getElementById('add-user-nisn-nip');
+            const isSiswa = role === 'siswa';
+
+            if (kelasWrapper) kelasWrapper.classList.toggle('hidden', !isSiswa);
+            if (kelasSelect) kelasSelect.required = isSiswa;
+            if (idLabel) idLabel.textContent = isSiswa ? 'NISN' : 'NIP';
+            if (idInput) idInput.placeholder = isSiswa ? 'Contoh: 0076543299' : 'Contoh: 19850115201099';
+        }
+
+        function openTambahUserModal(defaultRole = 'siswa') {
+            const modal = document.getElementById('modal-tambah-user');
+            const roleSelect = document.getElementById('add-user-role');
+            const nameInput = document.getElementById('add-user-name');
+            const idInput = document.getElementById('add-user-nisn-nip');
+            const emailInput = document.getElementById('add-user-email');
+            const passInput = document.getElementById('add-user-password');
+
+            if (roleSelect) roleSelect.value = defaultRole;
+            if (nameInput) nameInput.value = '';
+            if (idInput) idInput.value = '';
+            if (emailInput) emailInput.value = '';
+            if (passInput) passInput.value = '';
+
+            populateTambahUserKelasSelect();
+            syncTambahUserRoleField();
+            if (modal) modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeTambahUserModal() {
+            const modal = document.getElementById('modal-tambah-user');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        async function submitTambahUser(e) {
+            if (e) e.preventDefault();
+            const btn = document.getElementById('btn-submit-tambah-user');
+            const role = document.getElementById('add-user-role')?.value || 'siswa';
+            const name = document.getElementById('add-user-name')?.value.trim() || '';
+            const nisnNip = document.getElementById('add-user-nisn-nip')?.value.trim() || '';
+            const kelas = role === 'siswa' ? (document.getElementById('add-user-kelas')?.value || '') : null;
+            const email = document.getElementById('add-user-email')?.value.trim() || '';
+            const password = document.getElementById('add-user-password')?.value || '';
+
+            if (role === 'siswa' && !kelas) {
+                showToast('error', 'Kelas Belum Dipilih', 'Silakan tambahkan kelas terlebih dahulu di menu Kelola Kelas.');
+                return false;
+            }
+
+            if (btn) btn.disabled = true;
+            try {
+                const res = await fetch('/api/users', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': getCsrfToken()
+                    },
+                    body: JSON.stringify({
+                        name,
+                        nisn_nip: nisnNip,
+                        role,
+                        kelas,
+                        email,
+                        password
+                    })
+                });
+                const data = await res.json();
+
+                if (!res.ok || !data.success) {
+                    const errMsg = data.message || (data.errors ? Object.values(data.errors).flat()[0] : 'Gagal menambahkan user.');
+                    showToast('error', 'Gagal Menyimpan', errMsg);
+                    return false;
+                }
+
+                closeTambahUserModal();
+                showToast('success', 'User Ditambahkan', data.message || 'Akun baru berhasil disimpan.');
+                await fetchUsersForAdmin();
+            } catch (err) {
+                console.error('Tambah user error:', err);
+                showToast('error', 'Error', 'Gagal menghubungi server.');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+            return false;
+        }
+
+        function updateTambahKelasPreview() {
+            const tingkat = document.getElementById('add-kelas-tingkat')?.value || '10';
+            const jurusan = (document.getElementById('add-kelas-jurusan')?.value || '').trim().toUpperCase();
+            const romawiMap = { '10': 'X', '11': 'XI', '12': 'XII' };
+            const preview = document.getElementById('add-kelas-preview');
+            if (preview) {
+                const cleanJurusan = jurusan.replace(/^(XII|XI|X|12|11|10)[\s\-_\/]+/i, '').trim();
+                preview.textContent = cleanJurusan ? `${romawiMap[tingkat]} ${cleanJurusan}` : `${romawiMap[tingkat]} ...`;
+            }
+        }
+
+        function openTambahKelasModal() {
+            const modal = document.getElementById('modal-tambah-kelas');
+            const tingkatSelect = document.getElementById('add-kelas-tingkat');
+            const jurusanInput = document.getElementById('add-kelas-jurusan');
+
+            if (tingkatSelect) tingkatSelect.value = selectedAdminKelasTingkat || '10';
+            if (jurusanInput) jurusanInput.value = '';
+            updateTambahKelasPreview();
+            if (modal) modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeTambahKelasModal() {
+            const modal = document.getElementById('modal-tambah-kelas');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        async function submitTambahKelas(e) {
+            if (e) e.preventDefault();
+            const btn = document.getElementById('btn-submit-tambah-kelas');
+            const tingkat = document.getElementById('add-kelas-tingkat')?.value || '10';
+            const jurusan = document.getElementById('add-kelas-jurusan')?.value.trim() || '';
+
+            if (btn) btn.disabled = true;
+            try {
+                const res = await fetch('/api/kelas', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': getCsrfToken()
+                    },
+                    body: JSON.stringify({ tingkat, jurusan })
+                });
+                const data = await res.json();
+
+                if (!res.ok || !data.success) {
+                    const errMsg = data.message || (data.errors ? Object.values(data.errors).flat()[0] : 'Gagal menambahkan kelas.');
+                    showToast('error', 'Gagal Menyimpan', errMsg);
+                    return false;
+                }
+
+                closeTambahKelasModal();
+                selectedAdminKelasTingkat = tingkat;
+                showToast('success', 'Kelas Ditambahkan', data.message || 'Kelas baru berhasil disimpan.');
+                await fetchKelasForAdmin();
+            } catch (err) {
+                console.error('Tambah kelas error:', err);
+                showToast('error', 'Error', 'Gagal menghubungi server.');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+            return false;
         }
 
         // =================================================================
@@ -1842,6 +2695,14 @@
                 loginIcon.className = isDark ? 'w-4 h-4 text-amber-400' : 'w-4 h-4 text-blue-600';
             }
             if (loginLabel) loginLabel.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+
+            const landingIcon = document.getElementById('theme-landing-icon');
+            const landingLabel = document.getElementById('theme-landing-label');
+            if (landingIcon) {
+                landingIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+                landingIcon.className = isDark ? 'w-4 h-4 text-amber-400' : 'w-4 h-4 text-blue-600';
+            }
+            if (landingLabel) landingLabel.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
 
             const cardLight = document.getElementById('theme-card-light');
             const cardDark = document.getElementById('theme-card-dark');
@@ -1951,8 +2812,25 @@
                         inputKembali.value = minVal <= '16:00' ? minVal : '16:00';
                     }
                 };
-                inputKeluar.addEventListener('input', syncMinKembali);
-                inputKeluar.addEventListener('change', syncMinKembali);
+                const validateKembaliInput = () => {
+                    if (!inputKembali || !inputKeluar.value || !inputKembali.value) return;
+                    if (inputKembali.value <= inputKeluar.value) {
+                        const minVal = getNextMinuteTime(inputKeluar.value);
+                        inputKembali.value = minVal <= '16:00' ? minVal : '16:00';
+                        showToast('error', 'Waktu Estimasi Tidak Valid', 'Jam estimasi kembali tidak boleh kurang dari atau sama dengan jam keluar.');
+                    }
+                };
+
+                if (!inputKeluar.dataset.bound) {
+                    inputKeluar.dataset.bound = '1';
+                    inputKeluar.addEventListener('input', syncMinKembali);
+                    inputKeluar.addEventListener('change', syncMinKembali);
+                }
+                if (inputKembali && !inputKembali.dataset.bound) {
+                    inputKembali.dataset.bound = '1';
+                    inputKembali.addEventListener('change', validateKembaliInput);
+                    inputKembali.addEventListener('blur', validateKembaliInput);
+                }
                 syncMinKembali();
             }
         }
@@ -1962,12 +2840,23 @@
             initFormTimeConstraints();
             lucide.createIcons();
 
+            const initialPath = window.location.pathname;
+            const initialRoute = initialPath === '/' ? 'landing'
+                : (initialPath === '/login' ? 'login'
+                : (initialPath === '/dashboard' ? 'dashboard' : (PATH_TO_TAB_MAP[initialPath] || INITIAL_ROUTE)));
+
+            setInterval(() => {
+                if (currentUser) {
+                    fetchPerizinanFromApi(true);
+                }
+            }, 10000);
+
             try {
                 const res = await fetch('/api/me', { headers: { 'Accept': 'application/json' } });
                 if (res.ok) {
                     const data = await res.json();
                     if (data.success && data.user) {
-                        await activateAuthenticatedUser(data.user, false);
+                        await activateAuthenticatedUser(data.user, false, initialRoute);
                         return;
                     }
                 }
@@ -1975,13 +2864,41 @@
                 console.log('Belum ada sesi aktif.');
             }
 
-            showView('login');
+            updateLandingCtaState();
+            if (initialRoute === 'landing') {
+                showView('landing', false);
+            } else {
+                showView('login', true, true);
+            }
+        });
 
-            setInterval(() => {
+        window.addEventListener('popstate', () => {
+            const path = window.location.pathname;
+            if (path === '/') {
+                updateLandingCtaState();
+                showView('landing', false);
+                return;
+            }
+            if (path === '/login') {
                 if (currentUser) {
-                    renderAllRoleViews();
+                    showView('dashboard', false);
+                    switchTab(getDefaultDashboardTab(currentUser.role), null, true, true);
+                } else {
+                    showView('login', false);
                 }
-            }, 30000);
+                return;
+            }
+            const tabFromPath = PATH_TO_TAB_MAP[path];
+            if (currentUser) {
+                showView('dashboard', false);
+                if (tabFromPath && canRoleAccessTab(currentUser.role, tabFromPath)) {
+                    switchTab(tabFromPath, null, false);
+                } else {
+                    switchTab(getDefaultDashboardTab(currentUser.role), null, true, true);
+                }
+            } else {
+                showView('login', true, true);
+            }
         });
 
         // Toast Engine
@@ -2043,10 +2960,10 @@
             return 'siswa-dashboard';
         }
 
-        async function activateAuthenticatedUser(user, notify = true) {
+        async function activateAuthenticatedUser(user, notify = true, requestedRoute = null) {
             currentUser = user;
             loggedUserRole = user.role;
-            showView('dashboard');
+            updateLandingCtaState();
 
             const sidebarSiswa = document.getElementById('sidebar-siswa');
             const sidebarGuru = document.getElementById('sidebar-guru');
@@ -2118,10 +3035,22 @@
                     userAvatar.className = "w-8 h-8 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-xs shadow";
                 }
                 fetchUsersForAdmin();
+                fetchKelasForAdmin();
             }
 
             await fetchPerizinanFromApi();
-            switchTab(getDefaultDashboardTab(user.role));
+
+            if (!notify && requestedRoute === 'landing') {
+                showView('landing', false);
+                lucide.createIcons();
+                return;
+            }
+
+            showView('dashboard', false);
+            const targetTab = (requestedRoute && canRoleAccessTab(user.role, requestedRoute))
+                ? requestedRoute
+                : getDefaultDashboardTab(user.role);
+            switchTab(targetTab, null, true, !notify);
 
             if (notify) {
                 const roleNames = { siswa: 'Siswa', guru: 'Guru Piket', satpam: 'Satpam Gerbang', admin: 'Administrator' };
@@ -2259,6 +3188,66 @@
             }
         }
 
+        function openLaporGerbangModal(permitId = null) {
+            const activePermit = permitId
+                ? masterArchiveDatabase.find(r => r.id === permitId)
+                : getActivePermitForStudent();
+            if (!activePermit || activePermit.status !== 'DISETUJUI') {
+                showToast('info', 'Informasi', 'Pemberitahuan tiba di gerbang hanya tersedia saat izin berstatus DISETUJUI.');
+                return;
+            }
+            const idInput = document.getElementById('lapor-gerbang-permit-id');
+            const tujuanSelect = document.getElementById('lapor-gerbang-tujuan');
+            const pesanInput = document.getElementById('lapor-gerbang-pesan');
+            if (idInput) idInput.value = activePermit.id;
+            if (tujuanSelect) tujuanSelect.value = activePermit.tujuanLaporGerbang || 'keduanya';
+            if (pesanInput) pesanInput.value = activePermit.pesanGerbang || '';
+            const modal = document.getElementById('modal-lapor-gerbang');
+            if (modal) modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeLaporGerbangModal() {
+            const modal = document.getElementById('modal-lapor-gerbang');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        async function submitLaporGerbang(e) {
+            if (e) e.preventDefault();
+            const btn = document.getElementById('btn-submit-lapor-gerbang');
+            const permitId = document.getElementById('lapor-gerbang-permit-id')?.value;
+            const tujuan = document.getElementById('lapor-gerbang-tujuan')?.value || 'keduanya';
+            const pesan = document.getElementById('lapor-gerbang-pesan')?.value.trim() || '';
+            if (!permitId) return false;
+
+            if (btn) btn.disabled = true;
+            try {
+                const res = await fetch(`/api/perizinan/${permitId}/lapor-gerbang`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': getCsrfToken()
+                    },
+                    body: JSON.stringify({ tujuan, pesan })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    showToast('error', 'Gagal Mengirim', data.message || 'Gagal mengirim pemberitahuan ke petugas.');
+                    return false;
+                }
+                closeLaporGerbangModal();
+                showToast('success', 'Pemberitahuan Terkirim!', data.message || 'Guru Piket / Satpam telah diberitahu.');
+                await fetchPerizinanFromApi();
+            } catch (err) {
+                console.error('Lapor gerbang error:', err);
+                showToast('error', 'Error', 'Gagal menghubungi server.');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+            return false;
+        }
+
         // Render UI Form Ajukan Siswa: Blocked State / Outside Hours / Form Aktif
         function renderSiswaFormAjukanState() {
             const activePermit = getActivePermitForStudent();
@@ -2293,27 +3282,32 @@
                 if (permitAlasan) permitAlasan.textContent = activePermit.alasan;
                 if (permitJam) permitJam.textContent = `${activePermit.jamKeluar} - ${activePermit.jamKembali} WIB`;
 
-                if (activePermit.status === 'PENDING') {
-                    if (iconBox) {
-                        iconBox.className = "w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 shadow-sm mt-0.5";
-                        iconBox.innerHTML = '<i data-lucide="clock" class="w-6 h-6"></i>';
+                    const btnLaporGerbang = document.getElementById('btn-blocked-lapor-gerbang');
+                    if (activePermit.status === 'PENDING') {
+                        if (iconBox) {
+                            iconBox.className = "w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 shadow-sm mt-0.5";
+                            iconBox.innerHTML = '<i data-lucide="clock" class="w-6 h-6"></i>';
+                        }
+                        if (msgDesc) {
+                            msgDesc.textContent = 'Permohonan izin Anda saat ini masih berstatus PENDING dan sedang berada dalam antrean Guru Piket. Anda tidak dapat mengajukan izin baru sebelum permohonan ini diproses.';
+                        }
+                        if (infoKonfirmasi) infoKonfirmasi.classList.add('hidden');
+                        if (btnLaporGerbang) btnLaporGerbang.classList.add('hidden');
+                        if (btnBatal) btnBatal.classList.remove('hidden');
+                    } else if (activePermit.status === 'DISETUJUI') {
+                        if (iconBox) {
+                            iconBox.className = "w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 shadow-sm mt-0.5";
+                            iconBox.innerHTML = '<i data-lucide="shield-alert" class="w-6 h-6"></i>';
+                        }
+                        if (msgDesc) {
+                            msgDesc.textContent = activePermit.sudahDiGerbang
+                                ? `Pemberitahuan tiba di gerbang telah dikirim ke ${getGateTargetLabel(activePermit.tujuanLaporGerbang)} (${activePermit.waktuLaporGerbang || '-'} WIB). Mohon tunggu petugas membukakan gerbang.`
+                                : 'Izin keluar Anda telah DISETUJUI. Jika sudah tiba kembali di depan gerbang sekolah, Anda dapat menghubungi Guru Piket atau Satpam melalui tombol di bawah.';
+                        }
+                        if (infoKonfirmasi) infoKonfirmasi.classList.remove('hidden');
+                        if (btnLaporGerbang) btnLaporGerbang.classList.remove('hidden');
+                        if (btnBatal) btnBatal.classList.add('hidden');
                     }
-                    if (msgDesc) {
-                        msgDesc.textContent = 'Permohonan izin Anda saat ini masih berstatus PENDING dan sedang berada dalam antrean Guru Piket. Anda tidak dapat mengajukan izin baru sebelum permohonan ini diproses.';
-                    }
-                    if (infoKonfirmasi) infoKonfirmasi.classList.add('hidden');
-                    if (btnBatal) btnBatal.classList.remove('hidden');
-                } else if (activePermit.status === 'DISETUJUI') {
-                    if (iconBox) {
-                        iconBox.className = "w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 shadow-sm mt-0.5";
-                        iconBox.innerHTML = '<i data-lucide="shield-alert" class="w-6 h-6"></i>';
-                    }
-                    if (msgDesc) {
-                        msgDesc.textContent = 'Izin keluar Anda telah DISETUJUI. Anda tidak dapat mengajukan izin baru hingga Guru Piket atau Satpam Gerbang mengonfirmasi kepulangan Anda di sekolah.';
-                    }
-                    if (infoKonfirmasi) infoKonfirmasi.classList.remove('hidden');
-                    if (btnBatal) btnBatal.classList.add('hidden');
-                }
                 lucide.createIcons();
                 return;
             }
@@ -2470,19 +3464,40 @@
                         bannerIconBg.className = "p-2 rounded-xl shrink-0 mt-0.5 bg-emerald-100 text-emerald-700";
                         bannerIconBg.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5"></i>';
                     }
-                    bannerTitle.textContent = "Izin Keluar Aktif: Anda Sedang Berada di Luar Sekolah (DISETUJUI)";
-                    bannerDesc.textContent = `Izin keluar telah disetujui hingga pukul ${activePermit.jamKembali} WIB. Saat tiba kembali di sekolah, harap melapor ke Guru Piket atau Satpam Gerbang untuk konfirmasi kepulangan.`;
+                    bannerTitle.textContent = activePermit.sudahDiGerbang
+                        ? `Menunggu Gerbang Dibuka — Dilaporkan ke ${getGateTargetLabel(activePermit.tujuanLaporGerbang)} (${activePermit.waktuLaporGerbang || '-'} WIB)`
+                        : "Izin Keluar Aktif: Anda Sedang Berada di Luar Sekolah (DISETUJUI)";
+                    bannerDesc.textContent = activePermit.sudahDiGerbang
+                        ? `Pemberitahuan Anda ("${activePermit.pesanGerbang || 'Sudah di depan gerbang'}") sudah dikirim ke ${getGateTargetLabel(activePermit.tujuanLaporGerbang)}. Guru Piket atau Satpam akan segera membukakan gerbang dan mengonfirmasi masuk.`
+                        : `Izin keluar telah disetujui hingga pukul ${activePermit.jamKembali} WIB. Jika Anda sudah kembali dan berada di depan gerbang (misal gerbang masih tertutup), klik tombol hubungi Guru Piket / Satpam.`;
                     bannerAction.innerHTML = `
-                        <span class="px-3 py-1.5 bg-white/80 text-emerald-800 border border-emerald-300 rounded-xl font-bold text-[11px] whitespace-nowrap inline-flex items-center space-x-1.5">
-                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                            <span>Konfirmasi via Guru Piket / Satpam</span>
-                        </span>
+                        <button type="button" onclick="openLaporGerbangModal(${activePermit.id})" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-xs shadow-sm transition-all whitespace-nowrap inline-flex items-center space-x-1.5">
+                            <i data-lucide="megaphone" class="w-3.5 h-3.5"></i>
+                            <span>${activePermit.sudahDiGerbang ? 'Kirim Ulang / Ubah Tujuan' : 'Sudah di Depan Gerbang'}</span>
+                        </button>
                     `;
                 } else {
                     banner.classList.add('hidden');
                 }
             }
 
+            const notifListContainer = document.getElementById('notif-list-container');
+            if (notifListContainer && !document.getElementById('notif-item-title')) {
+                notifListContainer.innerHTML = `
+                    <div class="p-3.5 hover:bg-slate-50/80 transition-colors flex items-start space-x-3 cursor-pointer text-xs" onclick="switchTab(getDefaultDashboardTab(loggedUserRole))">
+                        <div id="notif-icon-bg" class="w-9 h-9 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-0.5">
+                                <span id="notif-item-title" class="font-extrabold text-slate-800">Status Izin</span>
+                                <span id="notif-item-time" class="text-[10px] text-slate-400 font-medium">Baru saja</span>
+                            </div>
+                            <p id="notif-item-desc" class="text-slate-500 leading-snug">-</p>
+                        </div>
+                    </div>
+                `;
+            }
             const notifTitle = document.getElementById('notif-item-title');
             const notifDesc = document.getElementById('notif-item-desc');
             const notifIconBg = document.getElementById('notif-icon-bg');
@@ -2968,6 +3983,7 @@
 
             const pendingBadge = document.getElementById('guru-pending-badge-count');
             if (pendingBadge) pendingBadge.textContent = `${pendingRequests.length} Permohonan Menunggu`;
+            renderGateAlertBanners('guru');
 
             const pendingTbody = document.getElementById('guru-pending-table-body');
             const pendingMobile = document.getElementById('guru-pending-mobile-list');
@@ -3078,12 +4094,19 @@
                 } else {
                     approvedRequests.forEach(item => {
                         const isLate = isPermitTerlambat(item);
+                        const atGateBadge = item.sudahDiGerbang
+                            ? `<span class="inline-block px-2 py-0.5 text-[10px] font-extrabold rounded-md bg-blue-600 text-white shadow-sm animate-pulse">DI DEPAN GERBANG • ${escapeHtml(item.waktuLaporGerbang || '-')} WIB</span>`
+                            : '';
                         const statusMarkup = isLate
                             ? `<div class="flex flex-col items-end md:items-center gap-0.5">
                                     <span class="inline-block px-2.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold rounded-md bg-rose-600 text-white shadow-sm">TERLAMBAT</span>
                                     <span class="text-[10px] font-bold text-rose-700">DISETUJUI</span>
+                                    ${atGateBadge}
                                </div>`
-                            : `<span class="inline-block px-2.5 py-1 text-[10px] sm:text-[11px] font-bold rounded-md bg-emerald-100 text-emerald-700 border border-emerald-200">DISETUJUI</span>`;
+                            : `<div class="flex flex-col items-end md:items-center gap-1">
+                                    <span class="inline-block px-2.5 py-1 text-[10px] sm:text-[11px] font-bold rounded-md bg-emerald-100 text-emerald-700 border border-emerald-200">DISETUJUI</span>
+                                    ${atGateBadge}
+                               </div>`;
 
                         if (aktifMobile) {
                             const card = document.createElement('div');
@@ -3250,6 +4273,7 @@
             const aktifBadge = document.getElementById('satpam-aktif-badge-count');
             const terlambatBadge = document.getElementById('satpam-terlambat-badge-count');
             if (aktifBadge) aktifBadge.textContent = `${approvedRequests.length} Siswa Di Luar`;
+            renderGateAlertBanners('satpam');
             if (terlambatBadge) {
                 if (lateCount > 0) {
                     terlambatBadge.classList.remove('hidden');
@@ -3270,12 +4294,19 @@
                 } else {
                     approvedRequests.forEach(item => {
                         const isLate = isPermitTerlambat(item);
+                        const atGateBadge = item.sudahDiGerbang
+                            ? `<span class="inline-block px-2 py-0.5 text-[10px] font-extrabold rounded-md bg-blue-600 text-white shadow-sm animate-pulse">DI DEPAN GERBANG • ${escapeHtml(item.waktuLaporGerbang || '-')} WIB</span>`
+                            : '';
                         const statusMarkup = isLate
                             ? `<div class="flex flex-col items-end md:items-center gap-0.5">
                                     <span class="inline-block px-2.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold rounded-md bg-rose-600 text-white shadow-sm">TERLAMBAT</span>
                                     <span class="text-[10px] font-bold text-rose-700">DISETUJUI</span>
+                                    ${atGateBadge}
                                </div>`
-                            : `<span class="inline-block px-2.5 py-1 text-[10px] sm:text-[11px] font-bold rounded-md bg-emerald-100 text-emerald-700 border border-emerald-200">DISETUJUI</span>`;
+                            : `<div class="flex flex-col items-end md:items-center gap-1">
+                                    <span class="inline-block px-2.5 py-1 text-[10px] sm:text-[11px] font-bold rounded-md bg-emerald-100 text-emerald-700 border border-emerald-200">DISETUJUI</span>
+                                    ${atGateBadge}
+                               </div>`;
 
                         if (aktifMobile) {
                             const card = document.createElement('div');
@@ -3453,22 +4484,7 @@
                             badgeHtml = `<span class="inline-block px-2.5 py-1 text-[10px] sm:text-[11px] font-bold rounded-md border bg-slate-100 text-slate-500 border-slate-300">DIBATALKAN</span>`;
                         }
 
-                        let actionHtml = `<button onclick="showDetailModalById(${item.id})" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-bold">Detail</button>`;
-                        if (item.status === 'PENDING') {
-                            actionHtml = `
-                                <div class="flex items-center justify-end md:justify-center gap-1.5">
-                                    <button onclick="guruSetujuiIzin(${item.id})" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-bold">Setujui</button>
-                                    <button onclick="guruTolakIzin(${item.id})" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-[11px] font-bold">Tolak</button>
-                                </div>
-                            `;
-                        } else if (item.status === 'DISETUJUI') {
-                            actionHtml = `
-                                <div class="flex items-center justify-end md:justify-center gap-1.5">
-                                    <button onclick="konfirmasiTibaPetugas(${item.id})" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-[11px] font-bold">Konfirmasi</button>
-                                    <button onclick="openBypassModal(${item.id})" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-lg text-[11px] font-bold">Bypass</button>
-                                </div>
-                            `;
-                        }
+                        let actionHtml = `<button type="button" onclick="showDetailModalById(${item.id})" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-bold">Detail</button>`;
 
                         if (mobileList) {
                             const card = document.createElement('div');
@@ -3554,7 +4570,12 @@
             kelasGrid.innerHTML = menus.map(menu => {
                 const items = grouped[menu.tingkat];
                 const isActive = selectedAdminKelasTingkat === menu.tingkat;
-                const jurusanCount = new Set(items.map(i => String(i.kelas || '').trim()).filter(Boolean)).size;
+                const registeredForTingkat = adminKelasList.filter(k => String(k.tingkat) === menu.tingkat).map(k => k.nama);
+                const jurusanSet = new Set([
+                    ...registeredForTingkat,
+                    ...items.map(i => String(i.kelas || '').trim()).filter(Boolean),
+                ]);
+                const jurusanCount = jurusanSet.size;
                 const cardClass = isActive
                     ? 'bg-white rounded-2xl p-4 sm:p-5 border-2 border-blue-600 ring-2 ring-blue-500/20 shadow-md flex items-center justify-between text-left transition-all cursor-pointer w-full'
                     : 'bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 hover:border-blue-300 hover:shadow-md shadow-sm flex items-center justify-between text-left transition-all cursor-pointer w-full';
@@ -3567,7 +4588,7 @@
                         <div class="min-w-0 pr-3">
                             <div class="text-[11px] font-bold uppercase tracking-wider ${isActive ? 'text-blue-600' : 'text-slate-400'}">Tingkat ${menu.romawi}</div>
                             <div class="text-base sm:text-lg font-extrabold text-slate-800">${menu.label}</div>
-                            <div class="text-[11px] text-slate-500 font-medium mt-0.5">${jurusanCount > 0 ? `${jurusanCount} jurusan tercatat` : 'Semua jurusan'}</div>
+                            <div class="text-[11px] text-slate-500 font-medium mt-0.5">${jurusanCount > 0 ? `${jurusanCount} jurusan terdaftar` : 'Semua jurusan'}</div>
                         </div>
                         <span class="${badgeClass}">${items.length} Izin</span>
                     </button>
@@ -3579,7 +4600,13 @@
                 detailTitle.textContent = `Daftar Izin Siswa - Kelas ${selectedAdminKelasTingkat}`;
             }
             if (detailSubtitle) {
-                const jurusanList = [...new Set(activeItems.map(i => String(i.kelas || '').trim()).filter(Boolean))];
+                const registeredForActive = adminKelasList
+                    .filter(k => String(k.tingkat) === selectedAdminKelasTingkat)
+                    .map(k => k.nama);
+                const jurusanList = [...new Set([
+                    ...registeredForActive,
+                    ...activeItems.map(i => String(i.kelas || '').trim()).filter(Boolean),
+                ])];
                 detailSubtitle.textContent = jurusanList.length > 0
                     ? `Menampilkan seluruh izin siswa kelas ${selectedAdminKelasTingkat} (${jurusanList.join(', ')}).`
                     : `Menampilkan seluruh izin siswa kelas ${selectedAdminKelasTingkat} dari berbagai jurusan.`;
@@ -3947,20 +4974,23 @@
             showDetailModal(item.nama, item.kelas, item.alasan, jamText, isPermitTerlambat(item) ? 'TERLAMBAT' : item.status);
         }
 
-        function showView(viewName) {
+        function showView(viewName, syncHistory = true, replaceHistory = false) {
+            const landingView = document.getElementById('view-landing');
             const loginView = document.getElementById('view-login');
             const dashboardView = document.getElementById('view-dashboard');
 
-            if (viewName === 'login') {
-                if (loginView) loginView.classList.remove('hidden');
-                if (dashboardView) dashboardView.classList.add('hidden');
-            } else {
-                if (loginView) loginView.classList.add('hidden');
-                if (dashboardView) dashboardView.classList.remove('hidden');
+            if (landingView) landingView.classList.toggle('hidden', viewName !== 'landing');
+            if (loginView) loginView.classList.toggle('hidden', viewName !== 'login');
+            if (dashboardView) dashboardView.classList.toggle('hidden', viewName !== 'dashboard');
+
+            if (syncHistory) {
+                if (viewName === 'landing') pushUrlState('/', replaceHistory);
+                else if (viewName === 'login') pushUrlState('/login', replaceHistory);
             }
+            lucide.createIcons();
         }
 
-        function switchTab(tabId, event) {
+        function switchTab(tabId, event, syncHistory = true, replaceHistory = false) {
             if (event) event.preventDefault();
 
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
@@ -3975,6 +5005,10 @@
             const activeNav = document.getElementById(`nav-${tabId}`);
             if (activeNav) {
                 activeNav.className = "nav-item flex items-center space-x-3 px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold shadow-lg shadow-blue-600/25 transition-all font-medium text-sm";
+            }
+
+            if (syncHistory && TAB_URL_MAP[tabId]) {
+                pushUrlState(TAB_URL_MAP[tabId], replaceHistory);
             }
 
             if (tabId === 'siswa-ajukan') {
@@ -4038,7 +5072,7 @@
                         const lateCount = masterArchiveDatabase.filter(r => isPermitTerlambat(r)).length;
                         if (lateCount > 0) {
                             msg = `Perhatian: Masih terdapat ${lateCount} siswa berstatus TERLAMBAT di luar sekolah.`;
-                        } else if (pendingCount > 0 && (currentUser.role === 'guru' || currentUser.role === 'admin')) {
+                        } else if (pendingCount > 0 && currentUser.role === 'guru') {
                             msg = `Info: Masih ada ${pendingCount} permohonan izin PENDING yang menunggu persetujuan.`;
                         }
                     }
@@ -4096,11 +5130,15 @@
             loggedUserRole = null;
             masterArchiveDatabase = [];
             adminUsersList = [];
+            adminKelasList = [];
+            notifiedGateAlertKeys = new Set();
+            hasInitializedGateAlerts = false;
+            updateLandingCtaState();
             const inputUser = document.getElementById('input-username');
             const inputPass = document.getElementById('input-password');
             if (inputUser) inputUser.value = '';
             if (inputPass) inputPass.value = '';
-            showView('login');
+            showView('login', true);
             lucide.createIcons();
             showToast('info', 'Sampai Jumpa!', prevName ? `Sesi ${prevName} telah ditutup dengan aman.` : 'Anda telah keluar dari sistem.');
         }
@@ -4112,6 +5150,9 @@
                 closeBypassModal();
                 closeDetailModal();
                 closeCalendarDayModal();
+                closeTambahUserModal();
+                closeTambahKelasModal();
+                closeLaporGerbangModal();
             }
         });
 

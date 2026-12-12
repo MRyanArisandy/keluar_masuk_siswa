@@ -36,8 +36,8 @@ class PerizinanController extends Controller
             $query->whereDate('tanggal', $request->tanggal);
         }
 
-        $data = $query->orderBy('tanggal', 'desc')
-                      ->orderBy('jam_keluar', 'desc')
+        $data = $query->orderBy('created_at', 'desc')
+                      ->orderBy('id', 'desc')
                       ->get();
 
         return response()->json([
@@ -53,7 +53,7 @@ class PerizinanController extends Controller
     {
         $user = $request->user();
 
-        if (!in_array($user->role, ['siswa', 'admin'], true)) {
+        if ($user->role !== 'siswa') {
             return response()->json([
                 'success' => false,
                 'message' => 'Hanya akun siswa yang dapat mengajukan permohonan izin keluar.',
@@ -79,26 +79,18 @@ class PerizinanController extends Controller
             'keterangan' => 'nullable|string|max:500',
         ];
 
-        if ($user->role === 'admin') {
-            $rules['nama'] = 'required|string|max:150';
-            $rules['nisn'] = 'nullable|string|max:30';
-            $rules['kelas'] = 'required|string|max:50';
-        }
-
         $validated = $request->validate($rules, [
             'jam_keluar.date_format' => 'Format jam keluar harus HH:MM.',
             'jam_keluar.after_or_equal' => 'Jam keluar minimal pukul 07:00 WIB.',
             'jam_keluar.before_or_equal' => 'Jam keluar maksimal pukul 15:30 WIB.',
             'jam_kembali.date_format' => 'Format perkiraan jam kembali harus HH:MM.',
-            'jam_kembali.after' => 'Perkiraan jam kembali harus lebih besar dari jam keluar.',
+            'jam_kembali.after' => 'Perkiraan jam kembali tidak boleh kurang dari atau sama dengan jam keluar.',
             'jam_kembali.before_or_equal' => 'Perkiraan jam kembali maksimal pukul 16:00 WIB.',
         ]);
 
-        if ($user->role === 'siswa') {
-            $validated['nama'] = $user->name;
-            $validated['nisn'] = $user->nisn_nip;
-            $validated['kelas'] = $user->kelas ?? '-';
-        }
+        $validated['nama'] = $user->name;
+        $validated['nisn'] = $user->nisn_nip;
+        $validated['kelas'] = $user->kelas ?? '-';
 
         return DB::transaction(function () use ($validated) {
             // Cek proteksi izin ganda dengan pessimistic lock untuk mencegah race condition
@@ -138,16 +130,16 @@ class PerizinanController extends Controller
     }
 
     /**
-     * Guru Piket atau Admin menyetujui / menolak izin (dilindungi Transaction + lockForUpdate).
+     * Guru Piket menyetujui / menolak izin (dilindungi Transaction + lockForUpdate).
      */
     public function updateStatus(Request $request, $id)
     {
         $user = $request->user();
 
-        if (!in_array($user->role, ['guru', 'admin'], true)) {
+        if ($user->role !== 'guru') {
             return response()->json([
                 'success' => false,
-                'message' => 'Hanya Guru Piket atau Admin yang berwenang memproses persetujuan izin.',
+                'message' => 'Hanya Guru Piket yang berwenang memproses persetujuan izin siswa.',
             ], 403);
         }
 
@@ -185,17 +177,17 @@ class PerizinanController extends Controller
     }
 
     /**
-     * Konfirmasi siswa telah kembali ke sekolah (khusus Guru Piket, Satpam Gerbang, atau Admin).
+     * Konfirmasi siswa telah kembali ke sekolah (khusus Guru Piket atau Satpam Gerbang).
      * Mendukung fitur bypass manual disertai pencatatan petugas & alasan.
      */
     public function konfirmasiKembali(Request $request, $id)
     {
         $user = $request->user();
 
-        if (!in_array($user->role, ['guru', 'satpam', 'admin'], true)) {
+        if (!in_array($user->role, ['guru', 'satpam'], true)) {
             return response()->json([
                 'success' => false,
-                'message' => 'Wewenang konfirmasi kepulangan telah dipindahkan sepenuhnya ke Guru Piket atau Satpam Gerbang.',
+                'message' => 'Hanya Guru Piket atau Satpam Gerbang yang berwenang mengonfirmasi kepulangan siswa.',
             ], 403);
         }
 
@@ -252,7 +244,7 @@ class PerizinanController extends Controller
     {
         $user = $request->user();
 
-        if (!in_array($user->role, ['siswa', 'guru', 'admin'], true)) {
+        if (!in_array($user->role, ['siswa', 'guru'], true)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Anda tidak memiliki akses untuk membatalkan pengajuan izin.',
@@ -283,6 +275,72 @@ class PerizinanController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Pengajuan izin berhasil dibatalkan.',
+                'data' => $permit,
+            ]);
+        });
+    }
+
+    /**
+     * Siswa mengirim pemberitahuan ke Guru Piket / Satpam bahwa dirinya sudah di depan gerbang.
+     * Tidak mengubah status izin (tetap DISETUJUI hingga dikonfirmasi petugas).
+     */
+    public function laporDiGerbang(Request $request, $id)
+    {
+        $user = $request->user();
+
+        if (!$user || $user->role !== 'siswa') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Hanya akun siswa yang dapat mengirim pemberitahuan tiba di gerbang.',
+            ], 403);
+        }
+
+        $validated = $request->validate([
+            'tujuan' => 'required|in:guru,satpam,keduanya',
+            'pesan' => 'nullable|string|max:300',
+        ], [
+            'tujuan.required' => 'Tujuan pemberitahuan (Guru Piket / Satpam / Keduanya) wajib dipilih.',
+            'tujuan.in' => 'Tujuan pemberitahuan tidak valid.',
+        ]);
+
+        return DB::transaction(function () use ($id, $user, $validated) {
+            $permit = PerizinanSiswa::where('id', $id)->lockForUpdate()->firstOrFail();
+
+            if ($permit->nisn !== $user->nisn_nip && $permit->nama !== $user->name) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Anda hanya dapat mengirim pemberitahuan untuk izin milik Anda sendiri.',
+                ], 403);
+            }
+
+            if ($permit->status !== 'DISETUJUI') {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Pemberitahuan tiba di gerbang hanya dapat dikirim saat izin berstatus DISETUJUI.',
+                    'data' => $permit,
+                ], 409);
+            }
+
+            $nowTime = Carbon::now(PerizinanSiswa::TIMEZONE)->format('H:i');
+            $pesan = trim((string) ($validated['pesan'] ?? ''));
+
+            $permit->sudah_di_gerbang = true;
+            $permit->tujuan_lapor_gerbang = $validated['tujuan'];
+            $permit->waktu_lapor_gerbang = $nowTime;
+            $permit->pesan_gerbang = $pesan !== ''
+                ? $pesan
+                : 'Siswa sudah berada di depan gerbang sekolah dan menunggu gerbang dibuka.';
+            $permit->save();
+
+            $targetLabel = match ($validated['tujuan']) {
+                'guru' => 'Guru Piket',
+                'satpam' => 'Satpam Gerbang',
+                default => 'Guru Piket & Satpam Gerbang',
+            };
+
+            return response()->json([
+                'success' => true,
+                'message' => "Pemberitahuan tiba di depan gerbang telah dikirim ke {$targetLabel}.",
                 'data' => $permit,
             ]);
         });
